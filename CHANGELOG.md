@@ -1,5 +1,12 @@
 # Änderungen
 
+## v0.4
+
+- Live-Charakterstatus vor dem Kampf mit Leben, Ausdauer und Klassenfähigkeit.
+- Effektive Item-Werte inklusive Qualität, Taschen und Synergien mit Quellenübersicht.
+- Dieselbe Vorschau in der Item-Auswahl; Vorrat bleibt ausgeschlossen.
+- Build-Skript für die eigenständige Offline-Datei und Tests der Statusberechnung.
+
 ## v0.3
 
 - Erster versionierter Repository-Stand des Browser-Autobattlers.

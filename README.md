@@ -1,10 +1,11 @@
-# Packbound v0.3
+# Packbound v0.4
 
 Ein Browser-Autobattler mit Rucksack-Inventar, Crafting und einer eigenständig spielbaren Offline-Kampagne. Das Online-Spiel verwendet PHP und MySQL/MariaDB und ist für kleine Gruppen auf Webhosting wie STRATO ausgelegt.
 
 ## Funktionen
 
 - Klassen, Items mit Qualität, platzierbare Formen, Taschen und Synergien
+- Live-Charakterstatus mit effektiven Item-Werten und Aufschlüsselung aktiver Boni
 - Shop, Crafting, automatische Kämpfe und Kampfprotokolle
 - Offline-Kampagne mit mehreren Modi und KI-Schwierigkeiten
 - Adminverwaltete Accounts, Online-Spielstände und serverseitige Regeln
@@ -36,18 +37,18 @@ Der Installer legt Tabellen in der bestehenden Datenbank an und deaktiviert sich
 | `web/assets/` | Browseroberfläche und lokale Spielregeln |
 | `web/private/` | PHP-Regeln, Katalog, Datenbankschema und Serverlogik |
 | `tools/` | Lokale Vorbereitung der Installation |
-| `tests/` | PHP-Regel- und Beutetests |
+| `tests/` | Regel-, Beute- und Statustests |
 | `docs/wiki/` | Versionierte Wiki-Seiten und Betriebsdokumentation |
 
 ## Tests
 
-`php tests/rules.php` und `php tests/loot.php` führen Datenbank-unabhängige PHP-Tests aus. Für einen vollständigen Online-Test wird eine separate Testdatenbank benötigt. Die Browserdateien lassen sich mit `node --check web/assets/ui.js` auf Syntax prüfen.
+`php tests/rules.php` und `php tests/loot.php` führen Datenbank-unabhängige PHP-Tests aus. Für einen vollständigen Online-Test wird eine separate Testdatenbank benötigt. `node tests/status.cjs` prüft die Statusberechnung. Nach Änderungen an Browserdateien erzeugt `python3 tools/build_offline.py` die eigenständige Offline-Datei neu.
 
 ## Sicherheit und Betrieb
 
 Datenbank und `web/private/config.php` regelmäßig außerhalb des Webroots sichern. PHP-Konfiguration, Schlüssel und Zugangsdaten gehören nicht ins Repository. Für öffentlich erreichbare Installationen HTTPS und funktionierenden Zugriffsschutz für `private/` prüfen. Bei MySQL-DDL können nach einem Installationsfehler einzelne Tabellen zurückbleiben. Vor dem Entfernen immer Präfix und Backup prüfen.
 
-[Architektur](docs/wiki/Architektur.md) · [Spielregeln](docs/wiki/Spielregeln.md) · [Betrieb](docs/wiki/Betrieb.md) · [Änderungen](CHANGELOG.md)
+[GitHub-Wiki](https://github.com/TheTrueDon/packbound/wiki) · [Architektur](docs/wiki/Architektur.md) · [Spielregeln](docs/wiki/Spielregeln.md) · [Betrieb](docs/wiki/Betrieb.md) · [Änderungen](CHANGELOG.md)
 
 ## Lizenz
 
