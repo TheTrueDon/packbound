@@ -29,3 +29,13 @@ body[data-theme="ember"]{--gold:#ffac73;--mint:#ffc392;background:radial-gradien
 body[data-theme="violet"]{--gold:#c8a9ff;--mint:#c6a9ff;background:radial-gradient(ellipse at top,#3d2c60,#141923 70%)}
 .menuGrid .primary small{color:#4b3b22}
 .item > svg{transform:rotate(var(--turn,0deg));flex-shrink:0}
+
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin:12px 0}
+.status-value{display:grid;gap:3px;padding:10px;border:1px solid var(--edge);border-radius:9px;background:#1a222f}
+.status-value span{font-size:12px;color:var(--muted)}
+.status-value strong{font-size:19px;color:var(--gold)}
+.status-item{border-top:1px solid var(--edge);padding:8px 0}
+.status-item summary{cursor:pointer;font-weight:600}
+.status-item .tag{margin-left:5px}
+.status-sources{padding-left:20px;font-size:12px;color:var(--muted)}
+.character-status>p:last-child{margin-top:12px}

@@ -1,5 +1,5 @@
 'use strict';
-// Packbound v0.3: account, authoritative server actions and bounded matchmaking.
+// Packbound v0.4: account, authoritative server actions and bounded matchmaking.
 (() => {
  let account=null,csrfToken='',remote=false,revision=0,busy=false,pending=null,replayOnly=false;
  let waitingId=null,pollTimer=null,pollDeadline=0,installed=false,homeVisible=true;
@@ -49,7 +49,7 @@
  function showHome(){
    clearTimeout(pollTimer);waitingId=null;homeVisible=true;remote=false;pending=null;replayOnly=false;
    state=null;selected=null;mode='';for(const id of ['save','load','export','import'])$(id).hidden=true;document.body.classList.add('homeView');$('main').innerHTML='';$('stats').innerHTML='';
-   modal('<div class="eyebrow">Dungeon Arena</div><h2>Packbound v0.3</h2><p>Kampagne spielen, Builds teilen und gegen andere antreten.</p><div class="menuGrid">'+
+   modal('<div class="eyebrow">Dungeon Arena</div><h2>Packbound v0.4</h2><p>Kampagne spielen, Builds teilen und gegen andere antreten.</p><div class="menuGrid">'+
     (account?'<button data-pb="online"><strong>Online spielen</strong><small>Account '+esc(account.username)+'</small></button>'+
       '<button data-pb="profile"><strong>Mein Profil</strong><small>Fortschritt und Designs</small></button>'+
       '<button data-pb="history"><strong>Battle-Verlauf</strong><small>Ergebnisse und Replays</small></button>'+
