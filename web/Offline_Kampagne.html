@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packbound v0.3 · Dungeon Arena</title><style>
+:root{color-scheme:dark;--bg:#141923;--panel:#202735;--edge:#354154;--muted:#a6b4c7;--text:#f2eee4;--gold:#e5b967;--mint:#78d5ba;--red:#ee8381;--cell:clamp(31px,4.2vw,58px)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% 0%,#30354a 0,transparent 58%),var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;min-height:100vh}header{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 3%;background:#191f2a;border-bottom:1px solid var(--edge)}.brand{display:flex;gap:12px;align-items:center}.crest{color:var(--gold);font-size:30px;border:1px solid #876d43;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;background:#302b29}h1,h2,h3,p{margin:0}h1{font:700 29px Georgia,serif;letter-spacing:1px;color:#ffe0a2}.brand small{font-size:10px;letter-spacing:3px;color:var(--muted)}.topstats,.tools,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.topstats{flex:1}.pill{background:#242d3b;border:1px solid var(--edge);padding:6px 12px;border-radius:20px;white-space:nowrap}.pill b{color:var(--gold)}button,select{font:inherit;color:var(--text);background:#303a4b;border:1px solid #46546b;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover:not(:disabled){background:#40506a;border-color:var(--gold)}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:#e5b967;color:#211b14;font-weight:750;border-color:#ffe0a2}button.danger{color:var(--red)}button.active{border-color:var(--mint);color:var(--mint)}main{max-width:1450px;margin:auto;padding:20px 2.5% 32px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#252e3d,#1d2431);border:1px solid var(--edge);border-radius:16px;padding:16px;box-shadow:0 6px 18px #090c142b}.stack{display:grid;gap:14px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}h2{font:700 24px Georgia,serif;margin:3px 0 9px}h3{font-size:16px}.sub{color:var(--muted);font-size:13px}.boardwrap{overflow:auto;padding:5px 0}.board{position:relative;display:grid;grid-template-columns:repeat(8,var(--cell));grid-template-rows:repeat(8,var(--cell));width:max-content;border:2px solid #516078;border-radius:10px;overflow:hidden;background:#171d29;touch-action:manipulation}.cell{border:1px solid #354354;background:linear-gradient(145deg,#293546,#222b39)}.cell:nth-child(odd){background:#273242}.cell.locked{background:repeating-linear-gradient(135deg,#181e29,#181e29 6px,#202735 6px,#202735 8px);border-color:#252e3b}.cell.good{background:#286556}.cell.bad{background:#673638}.item{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:2px solid var(--rarity,#8596ad);border-radius:8px;background:linear-gradient(145deg,#3b4759,#273140);box-shadow:inset 0 0 12px #1116,0 2px 6px #0006;cursor:grab;overflow:hidden;user-select:none;padding:2px;color:var(--text)}.item svg,.icon svg{width:var(--icon,34px);height:var(--icon,34px);filter:drop-shadow(0 2px 2px #0007)}.item .iname{font-size:10px;line-height:1.1;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis}.item.selected{outline:2px solid #fff0ae;outline-offset:-3px;z-index:3}.item.linked:after{content:'✦';position:absolute;right:3px;top:0;color:var(--gold);font-size:12px}.item .rot{transform:rotate(90deg)}.item.held{opacity:.35}.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{border:1px solid var(--edge);border-top:3px solid var(--rarity,#657990);border-radius:10px;background:#1a222f;padding:10px;display:grid;gap:6px;min-width:0}.cardhead{display:flex;gap:8px;align-items:center}.icon{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#303a49;border-radius:8px}.card strong{font-size:14px}.card .desc{font-size:12px;color:var(--muted);min-height:34px}.cardfoot{display:flex;gap:5px;align-items:center;justify-content:space-between}.cardfoot button{padding:5px 8px;font-size:12px}.price{color:var(--gold);font-weight:700;font-size:13px}.stash{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.stash button{display:flex;align-items:center;gap:5px;font-size:12px;padding:5px 8px}.stash svg{width:24px;height:24px}.detail{min-height:86px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.battlebar{margin-top:12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.battlebar .primary{flex:1;font-size:17px;padding:13px}.progress{height:8px;background:#131a25;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint)}.fight{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.fighter{padding:14px;background:#192230;border:1px solid var(--edge);border-radius:12px}.fighter .face{font-size:30px;color:var(--gold)}.fighter .progress{height:13px;margin:7px 0}.fighter.enemy i{background:var(--red)}.log{background:#151c27;border-radius:9px;max-height:220px;overflow:auto;padding:9px 12px;font:12px/1.6 ui-monospace,monospace;color:#c5d3e2}.overlay{position:fixed;inset:0;background:#090d16c9;display:grid;place-items:center;z-index:10;padding:15px}.hidden{display:none!important}.modal{width:min(780px,100%);max-height:92vh;overflow:auto;background:#222b3a;border:1px solid #53627a;border-radius:18px;padding:24px;box-shadow:0 20px 80px #0007}.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.classcard{text-align:left;padding:14px;display:grid;gap:8px}.classcard svg{width:45px;height:45px}.modal p,.modal li{color:#c6d1de}.modal ul{padding-left:22px}.tag{display:inline-block;background:#303d50;border-radius:5px;padding:2px 6px;font-size:11px;color:var(--muted)}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#354359;border:1px solid var(--gold);padding:9px 16px;border-radius:10px;z-index:20;display:none;max-width:90vw}.sep{border-top:1px solid var(--edge);margin:12px 0}.recipe{padding:8px 0;border-bottom:1px solid var(--edge)}.muted{color:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:1fr}:root{--cell:clamp(32px,8.5vw,58px)}header{gap:10px}.shop{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}@media(max-width:420px){main{padding:10px}.panel{padding:10px}.item .iname{display:none}}
+.avatar{display:block;width:min(150px,100%);height:105px;margin:auto}.fighter{background:radial-gradient(ellipse at 50% 20%,#3a485e,#192230 75%)}.fighter.enemy{background:radial-gradient(ellipse at 50% 20%,#533d4a,#192230 75%)}.face{text-align:center}.impact .face{animation:impact .24s ease-out}@keyframes impact{25%{transform:translateX(-5px);filter:brightness(1.7)}65%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.impact .face{animation:none}}
+.cell.pocket-weapon{background:repeating-linear-gradient(135deg,#453437,#453437 7px,#543c40 7px,#543c40 9px)}
+.cell.pocket-heal{background:repeating-linear-gradient(135deg,#28453c,#28453c 7px,#315246 7px,#315246 9px)}
+.cell.pocket-speed{background:repeating-linear-gradient(135deg,#373352,#373352 7px,#423b62 7px,#423b62 9px)}
+.starMark{position:absolute;width:var(--cell);height:var(--cell);display:grid;place-items:center;color:#ffdc76;font-size:23px;background:#e6b96030;border:1px dashed #e6b960aa;pointer-events:none;z-index:5}
+.starLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;stroke:#ffdc76;stroke-width:.045;stroke-dasharray:.12 .09}
+.q-fine{border-color:#72c9a9!important}.q-master{border-color:#e9b85e!important;box-shadow:0 0 9px #e9b85e55}
+.numbers,.compare{font-size:11px;color:#d9c392}.compare{color:var(--mint)}
+.arenaTheme{padding:10px;border-radius:12px;background:radial-gradient(ellipse at top,#34465b,#202735)}
+.theme0{background:radial-gradient(ellipse at top,#533845,#202735)}.theme2{background:radial-gradient(ellipse at top,#304d42,#202735)}
+.casting .face{animation:cast .3s ease-out}.casting .face:after{content:'✦';position:absolute;color:#ffe0a2;animation:spark .3s ease-out forwards;pointer-events:none}
+.face{position:relative}@keyframes cast{40%{transform:translateY(-4px);filter:brightness(1.6)}}@keyframes spark{from{left:48%;top:40%;opacity:1}to{left:80%;top:5%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.casting .face,.casting .face:after{animation:none}}
+.fight{position:relative}.projectile{position:absolute;top:40%;z-index:6;pointer-events:none;color:#f8cf78;font-size:28px;filter:drop-shadow(0 0 7px currentColor);animation:flight .36s ease-out forwards}
+.projectile.fromA{--start:25%;--end:74%}.projectile.fromB{--start:74%;--end:25%}.projectile.fx-heal{color:#7ee6ad;--end:var(--start)}.projectile.fx-crit{color:#ff8964}
+@keyframes flight{from{left:var(--start);opacity:1}to{left:var(--end);opacity:0;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.projectile{display:none}}
+.rarity-rare{border-color:#6e9de3}.rarity-epic{border-color:#b28ae6}.rarity-legendary{border-color:#e4b75e}
+.card.rarity-rare{--rarity:#6e9de3!important}.card.rarity-epic{--rarity:#b28ae6!important}.card.rarity-legendary{--rarity:#e4b75e!important}
+.form{display:grid;gap:12px;margin:14px 0}.form label{display:grid;gap:4px;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:#192230;border:1px solid #46546b;border-radius:8px;padding:9px 12px;width:100%}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.menuGrid button{text-align:left;display:grid;gap:5px}.menuGrid small{color:var(--muted)}.notice{padding:10px;border:1px solid #52647a;border-radius:8px;margin:10px 0;color:var(--muted)}
+.adminrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:10px 0}
+body[data-theme="forest"]{--gold:#a0d6a5;--mint:#9fe6aa;background:radial-gradient(ellipse at top,#284b39,#141923 70%)}
+body[data-theme="ember"]{--gold:#ffac73;--mint:#ffc392;background:radial-gradient(ellipse at top,#513128,#141923 70%)}
+body[data-theme="violet"]{--gold:#c8a9ff;--mint:#c6a9ff;background:radial-gradient(ellipse at top,#3d2c60,#141923 70%)}
+.menuGrid .primary small{color:#4b3b22}
+.item > svg{transform:rotate(var(--turn,0deg));flex-shrink:0}
+
+</style></head>
+<body><header><div class="brand"><div class="crest">✦</div><div><h1>Packbound Ⅲ</h1><small>DUNGEON ARENA</small></div></div>
+<div class="topstats" id="stats"></div><div class="tools"><button id="portal">Hauptmenü</button><button id="invites" data-pb="invites" hidden>Einladungen</button><button id="save">Speichern</button><button id="load">Laden</button><button id="export">Export</button><button id="import">Import</button><input id="file" type="file" accept=".json" hidden><input id="rivalfile" type="file" accept=".json" hidden><button id="sound">Ton aus</button><button id="help">Hilfe</button><button id="reset">Neu</button></div></header>
+<main id="main"></main><div id="overlay" class="overlay hidden"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+// Packbound – game data and rules. No network or external assets required.
+const ITEMS = {
+ blade:{n:'Eisenklinge',w:1,h:3,c:5,t:'weapon',ico:'sword',cd:2.1,d:8,sta:2,desc:'Schlägt regelmäßig zu.'},
+ dagger:{n:'Flinker Dolch',w:1,h:2,c:3,t:'weapon',ico:'dagger',cd:1.15,d:4,sta:1,desc:'Schneller Angriff.'},
+ axe:{n:'Streitaxt',w:2,h:3,c:8,t:'weapon',ico:'axe',cd:2.8,d:14,sta:3,desc:'Langsamer, kräftiger Hieb.'},
+ wand:{n:'Glutstab',w:1,h:3,c:7,t:'weapon',ico:'wand',cd:2.4,d:5,sta:2,burn:2,desc:'Verursacht zusätzlich Brennen.'},
+ fang:{n:'Giftzahn',w:1,h:2,c:5,t:'weapon',ico:'fang',cd:1.8,d:3,sta:1,poison:2,desc:'Verstärkt Gift bei jedem Treffer.'},
+ shield:{n:'Holzschild',w:2,h:2,c:5,t:'guard',ico:'shield',cd:3,block:6,desc:'Erzeugt regelmäßig Rüstung.'},
+ plate:{n:'Eisenpanzer',w:2,h:3,c:9,t:'guard',ico:'armor',cd:3.5,block:12,desc:'Erzeugt viel Rüstung.'},
+ apple:{n:'Apfel',w:1,h:1,c:2,t:'heal',ico:'apple',cd:3,heal:3,desc:'Heilt regelmäßig.'},
+ herb:{n:'Heilkraut',w:1,h:2,c:3,t:'heal',ico:'herb',cd:4,heal:6,desc:'Heilt regelmäßig.'},
+ flask:{n:'Heiltrank',w:1,h:2,c:5,t:'potion',ico:'potion',heal:24,desc:'Einmalig bei weniger als 40 % Leben.'},
+ whet:{n:'Wetzstein',w:1,h:1,c:4,t:'support',ico:'stone',buff:'weapon',bonus:3,desc:'Angrenzende Waffen verursachen +3 Schaden.'},
+ gem:{n:'Fokuskristall',w:1,h:1,c:5,t:'support',ico:'gem',buff:'all',bonus:0.15,desc:'Angrenzende aktive Items laden 15 % schneller.'},
+ belt:{n:'Kräuterband',w:1,h:2,c:4,t:'support',ico:'herb',buff:'heal',bonus:3,desc:'Angrenzende Heilitems heilen +3.'},
+ tonic:{n:'Ausdauertrank',w:1,h:2,c:4,t:'potion',ico:'potion',energy:20,desc:'Einmalig bei niedriger Ausdauer.'},
+ wood:{n:'Holzstück',w:2,h:1,c:2,t:'material',ico:'wood',desc:'Material für Rezepte.'},
+ stone:{n:'Eisenbrocken',w:1,h:1,c:2,t:'material',ico:'stone',desc:'Material für Rezepte.'},
+ spear:{n:'Eisenlanze',w:1,h:4,c:11,t:'weapon',ico:'sword',cd:2.5,d:12,sta:2,desc:'Reichhaltiger Schaden pro Angriff.'},
+ flame:{n:'Flammenklinge',w:2,h:3,c:14,t:'weapon',ico:'wand',cd:2.3,d:11,sta:2,burn:3,desc:'Hieb mit zusätzlichem Brennen.'},
+ venom:{n:'Alchemieklinge',w:1,h:3,c:10,t:'weapon',ico:'fang',cd:1.7,d:6,sta:1,poison:3,desc:'Schnelle Waffe mit Gift.'},
+ tower:{n:'Turmschild',w:2,h:3,c:12,t:'guard',ico:'shield',cd:2.8,block:12,desc:'Starke regelmäßige Rüstung.'},
+ elixir:{n:'Lebenselixier',w:2,h:2,c:9,t:'heal',ico:'potion',cd:3.5,heal:10,desc:'Heilt große Mengen regelmäßig.'}
+};
+Object.assign(ITEMS,{
+ club:{n:'Eichenkeule',w:2,h:2,c:5,t:'weapon',ico:'wood',cd:2.5,d:9,sta:2,desc:'Solider Nahkampftreffer.'},
+ rapier:{n:'Duellklinge',w:1,h:3,c:8,t:'weapon',ico:'sword',cd:1.6,d:5,sta:1,crit:.18,desc:'Erhöhte Krit-Chance.'},
+ ember:{n:'Glutkugel',w:1,h:1,c:5,t:'support',ico:'wand',buff:'weapon',bonus:2,desc:'Angrenzende Waffen erhalten +2 Schaden.'},
+ thorn:{n:'Dornenpanzer',w:2,h:2,c:8,t:'guard',ico:'armor',cd:4,block:5,thorns:3,desc:'Gibt Rüstung und reflektiert 3 Schaden pro Treffer.'},
+ ring:{n:'Lebensring',w:1,h:1,c:6,t:'heal',ico:'gem',cd:2.5,heal:2,desc:'Heilt in kurzen Abständen.'},
+ vamp:{n:'Vampirklinge',w:1,h:3,c:10,t:'weapon',ico:'fang',cd:2,d:6,sta:2,leech:3,desc:'Heilt bei einem Treffer 3 Leben.'},
+ clock:{n:'Runenuhr',w:2,h:1,c:7,t:'support',ico:'gem',buff:'all',bonus:.22,desc:'Angrenzende aktive Items laden 22 % schneller.'},
+ tonic2:{n:'Rüsttrank',w:1,h:2,c:4,t:'potion',ico:'potion',block:15,desc:'Einmalig bei weniger als 60 % Leben: +15 Rüstung.'},
+ antidote:{n:'Gegengift',w:1,h:1,c:4,t:'potion',ico:'potion',cleanse:true,desc:'Entfernt einmalig Gift und Brennen.'},
+ salad:{n:'Kräutermahl',w:2,h:1,c:5,t:'heal',ico:'herb',cd:3.3,heal:5,desc:'Heilt regelmäßig.'},
+ buckler:{n:'Rundschild',w:1,h:2,c:4,t:'guard',ico:'shield',cd:2.8,block:4,desc:'Erzeugt kleine Mengen Rüstung.'},
+ axe2:{n:'Kriegsaxt',w:2,h:3,c:15,t:'weapon',ico:'axe',cd:3,d:19,sta:3,desc:'Schwerer Treffer mit hoher Ausdauerlast.'},
+ lucky:{n:'Glücksstein',w:1,h:1,c:5,t:'support',ico:'gem',buff:'crit',bonus:.12,desc:'Angrenzende Waffen erhalten +12 % Krit-Chance.'},
+ coal:{n:'Kohlestück',w:1,h:1,c:2,t:'material',ico:'stone',desc:'Material für Feuerrezepte.'},
+ frost:{n:'Frostamulett',w:1,h:2,c:6,t:'support',ico:'gem',buff:'all',bonus:.18,desc:'Angrenzende aktive Items laden 18 % schneller.'},
+});
+const RECIPES=[
+ {a:['wood','stone'],out:'axe'}, {a:['blade','stone'],out:'spear'},
+ {a:['blade','wand'],out:'flame'}, {a:['dagger','fang'],out:'venom'},
+ {a:['shield','stone'],out:'tower'}, {a:['herb','flask'],out:'elixir'}, {a:['club','stone'],out:'axe2'}, {a:['blade','fang'],out:'vamp'}, {a:['shield','thorn'],out:'plate'}, {a:['wand','coal'],out:'flame'}, {a:['apple','herb'],out:'salad'}
+];
+const CLASSES={
+ guardian:{n:'Wächter',ico:'shield',hp:115,sta:10,start:['blade','shield','apple'],desc:'115 Leben · Rüstung und Ausdauer'},
+ hunter:{n:'Jäger',ico:'dagger',hp:95,sta:12,start:['dagger','fang','apple'],desc:'95 Leben · schnelle Angriffe und Gift'},
+ mage:{n:'Glutmagier',ico:'wand',hp:95,sta:10,start:['wand','gem','herb'],desc:'95 Leben · Brennen und Synergien'},
+ warrior:{n:'Kämpfer',ico:'axe',hp:105,sta:11,start:['axe','whet','apple'],desc:'105 Leben · kräftige Treffer'}
+};
+CLASSES.alchemist={n:'Alchemist',ico:'potion',hp:100,sta:11,start:['fang','herb','flask'],desc:'100 Leben · Gift und Heilung'};
+CLASSES.duelist={n:'Duellant',ico:'sword',hp:100,sta:12,start:['rapier','lucky','buckler'],desc:'100 Leben · schnelle kritische Treffer'};
+const TYPECOL={weapon:'#df9369',guard:'#81a9d8',heal:'#7dc5a1',support:'#c4a0ed',potion:'#d6a5e8',material:'#a2acba'};
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+// Shapes are occupied cells in the unrotated bounding box.
+const SHAPES={axe:['11','11','10'],plate:['11','11','01'],tower:['11','11','10'],flame:['11','10','10']};
+function shape(key,rot=0){let d=ITEMS[key],rows=SHAPES[key],w=d.w,h=d.h,cells=[];
+for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(!rows||rows[y][x]==='1')cells.push([x,y]);
+for(let n=0;n<rot%4;n++){cells=cells.map(([x,y])=>[h-1-y,x]);[w,h]=[h,w]}return {w,h,cells}}
+function dims(key,rot=0){let {w,h}=shape(key,rot);return [w,h]}
+function rect(it){let [w,h]=dims(it.key,it.rot);return {x:it.x,y:it.y,w,h}}
+function points(it){return shape(it.key,it.rot).cells.map(([x,y])=>[x+it.x,y+it.y])}
+function adjacent(a,b){if(a.x==null||b.x==null)return false;let A=points(a),B=points(b);return A.some(([x,y])=>B.some(([u,v])=>Math.abs(x-u)+Math.abs(y-v)===1))}
+function fits(s,key,rot,x,y,ignore=null){let {w,h,cells}=shape(key,rot);if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+w>s.bw||y+h>s.bh)return false;
+let occupied=new Set(s.items.filter(i=>i.id!==ignore&&i.x!=null).flatMap(points).map(([a,b])=>a+','+b));return cells.every(([a,b])=>!occupied.has((a+x)+','+(b+y)))}
+function shapeClip(key,rot){let {w,h,cells}=shape(key,rot);let set=new Set(cells.map(([x,y])=>x+','+y)),edges=new Map();
+function edge(x,y,u,v){edges.set(x+','+y,[u,v])}
+for(let [x,y] of cells){if(!set.has(x+','+(y-1)))edge(x,y,x+1,y);if(!set.has((x+1)+','+y))edge(x+1,y,x+1,y+1);if(!set.has(x+','+(y+1)))edge(x+1,y+1,x,y+1);if(!set.has((x-1)+','+y))edge(x,y+1,x,y)}
+let first=edges.keys().next().value,cur=first,pts=[];do{let [x,y]=cur.split(',').map(Number);pts.push((100*x/w)+'% '+(100*y/h)+'%');let n=edges.get(cur);if(!n)break;cur=n.join(',')}while(cur!==first&&pts.length<100);return 'polygon('+pts.join(',')+')'}
+function findSpot(s,key,ignore=null){for(let rot=0;rot<4;rot++)for(let y=0;y<s.bh;y++)for(let x=0;x<s.bw;x++)if(fits(s,key,rot,x,y,ignore))return {x,y,rot};return null}
+function addItem(s,key,spot=null){let it={id:s.next++,key,x:null,y:null,rot:0,...(spot||{})};s.items.push(it);return it}
+function rollShop(s){let r=rng(s.seed++);let pool=Object.keys(ITEMS).filter(k=>!['spear','flame','venom','tower','elixir'].includes(k));s.shop=s.shop.map(old=>old&&old.lock?old:{key:pool[Math.floor(r()*pool.length)],lock:false})}
+function newRun(cls,seed=Date.now()>>>0){let s={version:1,cls,seed,round:1,wins:0,losses:0,gold:12,bw:5,bh:6,next:1,items:[],shop:Array(6).fill(null),phase:'prep',history:[]};for(let k of CLASSES[cls].start)addItem(s,k,findSpot(s,k));rollShop(s);return s}
+function expansionCost(s){return 5+Math.floor((s.bw-5+s.bh-6)*2.5)}
+function expand(s){if(s.bw===8&&s.bh===8)return false;let cost=expansionCost(s);if(s.gold<cost)return false;s.gold-=cost;if(s.bw<8&&(s.bw<=s.bh-1||s.bh===8))s.bw++;else s.bh++;return true}
+function buy(s,slot){let offer=s.shop[slot];if(!offer||s.gold<ITEMS[offer.key].c)return false;s.gold-=ITEMS[offer.key].c;let k=offer.key;addItem(s,k,findSpot(s,k));s.shop[slot]=null;return true}
+function craftable(s,recipe){let used=[];for(let key of recipe.a){let it=s.items.find(i=>i.key===key&&!used.includes(i.id));if(!it)return null;used.push(it.id)}return used}
+function craft(s,recipe){let ids=craftable(s,recipe);if(!ids)return false;s.items=s.items.filter(i=>!ids.includes(i.id));addItem(s,recipe.out,findSpot(s,recipe.out));return true}
+function modifiers(it,items){let d=ITEMS[it.key],damage=0,heal=0,speed=0,crit=0,links=0;for(let other of items){if(other.id===it.id||!adjacent(it,other))continue;let b=ITEMS[other.key];if(b.buff==='weapon'&&d.t==='weapon'){damage+=b.bonus;links++}if(b.buff==='heal'&&(d.t==='heal'||d.heal)){heal+=b.bonus;links++}if(b.buff==='crit'&&d.t==='weapon'){crit+=b.bonus;links++}if(b.buff==='all'&&(d.cd)){speed+=b.bonus;links++}}return {damage,heal,speed,crit,links}}
+const ENEMIES=[
+ ['blade','shield','apple'],['dagger','fang','herb'],['wand','gem','apple'],['axe','whet','apple'],['blade','whet','shield'],['fang','dagger','flask']
+];
+function opponent(s){let r=rng((s.seed^Math.imul(s.round,19273))>>>0);let e={bw:8,bh:8,items:[],next:1,cls:Object.keys(CLASSES)[Math.floor(r()*Object.keys(CLASSES).length)]};let keys=[...ENEMIES[Math.floor(r()*ENEMIES.length)]];let extra=['apple','shield','whet','herb','gem','dagger','flask','stone','belt','blade'];for(let j=0;j<Math.min(7,Math.floor((s.round-1)*.65));j++)keys.push(extra[Math.floor(r()*extra.length)]);for(let key of keys){let spot=findSpot(e,key);if(spot)addItem(e,key,spot)}e.name=['Aschenwache','Nebeljäger','Runenritter','Schattenhändler','Glutwächter'][Math.floor(r()*5)];e.hp=CLASSES[e.cls].hp+Math.min(35,(s.round-1)*2);return e}
+function fighter(name,hp,sta,items){let active=items.filter(i=>i.x!=null).map(i=>({it:i,d:ITEMS[i.key],mod:modifiers(i,items),next:ITEMS[i.key].cd||0,used:false}));return {name,max:hp,hp,sta,maxSta:sta,armor:0,poison:0,burn:0,active}}
+function simulate(s,e,seed=s.seed){let random=rng(seed),a=fighter(CLASSES[s.cls].n,CLASSES[s.cls].hp,CLASSES[s.cls].sta,s.items),b=fighter(e.name,e.hp,CLASSES[e.cls].sta,e.items);let events=[],time=0,won=false;
+function emit(msg){events.push({t:+time.toFixed(1),msg,a:{hp:a.hp,armor:a.armor,sta:+a.sta.toFixed(1),poison:a.poison,burn:a.burn},b:{hp:b.hp,armor:b.armor,sta:+b.sta.toFixed(1),poison:b.poison,burn:b.burn}})}
+function hit(target,d){let blocked=Math.min(target.armor,d);target.armor-=blocked;target.hp=Math.max(0,target.hp-(d-blocked));return blocked}
+emit('Der Kampf beginnt.');
+for(let tick=1;tick<=900&&a.hp>0&&b.hp>0;tick++){time=tick/10;for(let f of [a,b])f.sta=Math.min(f.maxSta,f.sta+.085);
+if(tick%10===0){for(let f of [a,b]){let dmg=f.poison+f.burn;if(dmg){f.hp=Math.max(0,f.hp-dmg);f.burn=Math.max(0,f.burn-1);emit(f.name+' erleidet '+dmg+' Zustandsschaden.')}}}
+if(a.hp<=0||b.hp<=0)break;
+let order=random()<.5?[[a,b],[b,a]]:[[b,a],[a,b]];
+for(let [f,target] of order){for(let v of f.active){if(f.hp<=0||target.hp<=0)break;let {d,mod}=v;
+if(d.t==='potion'&&!v.used&&((d.heal&&f.hp<=f.max*.4)||(d.energy&&f.sta<3)||(d.block&&f.hp<=f.max*.6)||(d.cleanse&&(f.poison||f.burn)))){v.used=true;if(d.heal)f.hp=Math.min(f.max,f.hp+d.heal+mod.heal);if(d.energy)f.sta=Math.min(f.maxSta,f.sta+d.energy);if(d.block)f.armor+=d.block;if(d.cleanse){f.poison=0;f.burn=0}emit(f.name+' nutzt '+d.n+'.');continue}
+if(!d.cd||time+1e-8<v.next)continue;
+if(d.t==='weapon'){if(f.sta<d.sta){v.next=time+.2;continue}f.sta-=d.sta;let damage=d.d+mod.damage;let crit=random()<(.08+(d.crit||0)+mod.crit);if(crit)damage=Math.round(damage*1.5);let block=hit(target,damage);target.poison+=d.poison||0;target.burn+=d.burn||0;if(d.leech)f.hp=Math.min(f.max,f.hp+d.leech);let thorns=target.active.reduce((n,z)=>n+(z.d.thorns||0),0);f.hp=Math.max(0,f.hp-thorns);emit(f.name+' · '+d.n+': '+damage+' Schaden'+(crit?' (Kritisch)':'')+(block?' · '+block+' geblockt':'')+'.')}
+else if(d.t==='guard'){f.armor+=d.block;emit(f.name+' · '+d.n+': +'+d.block+' Rüstung.')}
+else if(d.t==='heal'){let h=Math.min(f.max-f.hp,d.heal+mod.heal);f.hp+=h;emit(f.name+' · '+d.n+': +'+h+' Leben.')}
+v.next=time+d.cd/(1+mod.speed);
+}}
+}
+won=a.hp>b.hp; if(a.hp===b.hp)won=false;
+emit(won?'Sieg!':'Niederlage.');return {events,won,duration:time,amax:a.max,bmax:b.max,enemy:e};
+}
+function finishRound(s,won){if(won)s.wins++;else s.losses++;s.history.push(won);s.gold+=4+Math.floor(s.round/3)+(won?2:0);s.round++;s.phase=s.losses>=5?'lost':s.wins>=10?'won':'prep';if(s.phase==='prep')rollShop(s)}
+
+</script><script>
+'use strict';
+// Packbound 2: extended rules and content.
+const MODES={
+ classic:['Klassisch','10 Siege vor 5 Niederlagen'],
+ endless:['Endlos','Spiele bis zur fünften Niederlage'],
+ boss:['Bossjagd','Alle drei Runden wartet ein verstärkter Boss'],
+ challenge:['Enge Kammer','Kleiner Rucksack, begrenzte Erweiterungen'],
+ tournament:['Turnier','Zwei K.-o.-Kämpfe gegen verschiedene Builds']
+};
+Object.assign(ITEMS,{
+ // Weapon and status builds
+ frostblade:{n:'Frostklinge',w:1,h:3,c:9,t:'weapon',ico:'sword',cd:2,d:7,sta:2,frost:2,desc:'Verlangsamt gegnerische Items.'},
+ blindwand:{n:'Nebelrute',w:1,h:3,c:8,t:'weapon',ico:'wand',cd:2.2,d:5,sta:1,blind:2,desc:'Blendet den Gegner.'},
+ mace:{n:'Runenstreitkolben',w:2,h:2,c:8,t:'weapon',ico:'axe',cd:2.6,d:12,sta:2,desc:'Kräftiger Runenhieb.'},
+ frostbow:{n:'Eisbogen',w:2,h:3,c:13,t:'weapon',ico:'sword',cd:2.4,d:9,sta:2,frost:3,desc:'Verlangsamt gegnerische Items.'},
+ sunblade:{n:'Sonnenklinge',w:1,h:4,c:17,t:'weapon',ico:'sword',cd:2.3,d:13,sta:2,burn:3,desc:'Hieb und Brennen.'},
+ needle:{n:'Giftstachel',w:1,h:1,c:5,t:'weapon',ico:'fang',cd:1.4,d:2,sta:1,poison:1,desc:'Kleiner, schneller Giftangriff.'},
+ reaver:{n:'Schattenhauer',w:2,h:3,c:15,t:'weapon',ico:'axe',cd:2.8,d:15,sta:3,leech:5,desc:'Heilt bei Treffern.'},
+ thornwhip:{n:'Dornenrute',w:1,h:3,c:9,t:'weapon',ico:'herb',cd:2,d:6,sta:2,poison:1,desc:'Treffer verursachen Gift.'},
+ storm:{n:'Sturmspeer',w:1,h:4,c:14,t:'weapon',ico:'sword',cd:1.9,d:8,sta:2,blind:1,desc:'Schneller Speer mit Blendung.'},
+ emberknife:{n:'Glutdolch',w:1,h:2,c:7,t:'weapon',ico:'dagger',cd:1.3,d:4,sta:1,burn:1,desc:'Schneller Feuerangriff.'},
+ crusher:{n:'Bergbrecher',w:2,h:3,c:18,t:'weapon',ico:'axe',cd:3.2,d:22,sta:4,desc:'Sehr schwerer Hieb.'},
+ bloodfang:{n:'Blutzahn',w:1,h:2,c:10,t:'weapon',ico:'fang',cd:1.7,d:5,sta:2,leech:3,desc:'Heilt bei Treffern.'},
+ // Defense and recovery
+ iceguard:{n:'Frostschild',w:2,h:2,c:9,t:'guard',ico:'shield',cd:3,block:7,frost:1,desc:'Rüstung und Frost auf den Gegner.'},
+ mirror:{n:'Spiegelpanzer',w:2,h:3,c:14,t:'guard',ico:'armor',cd:3.5,block:10,thorns:5,desc:'Rüstung und 5 reflektierter Schaden.'},
+ ward:{n:'Runenwache',w:1,h:2,c:6,t:'guard',ico:'shield',cd:2.5,block:4,desc:'Rasche kleine Rüstungsboni.'},
+ briar:{n:'Dornenring',w:1,h:1,c:7,t:'guard',ico:'gem',cd:4,block:2,thorns:4,desc:'Reflektiert Schaden und gibt Rüstung.'},
+ tea:{n:'Heiltee',w:1,h:1,c:4,t:'heal',ico:'potion',cd:4,heal:5,desc:'Heilt regelmäßig.'},
+ bread:{n:'Reisebrot',w:2,h:1,c:5,t:'heal',ico:'wood',cd:3,heal:4,desc:'Heilt regelmäßig.'},
+ spring:{n:'Quellstein',w:2,h:2,c:12,t:'heal',ico:'gem',cd:3,heal:9,desc:'Starke Heilung.'},
+ bloodpotion:{n:'Notfalltrank',w:1,h:2,c:7,t:'potion',ico:'potion',heal:35,desc:'Heilt einmalig unter 40 % Leben.'},
+ // directional supports
+ rune:{n:'Schadensrune',w:1,h:1,c:6,t:'support',ico:'gem',buff:'weapon',bonus:4,stars:[[-1,0],[1,0]],desc:'Waffen an den Sternen erhalten +4 Schaden.'},
+ leaf:{n:'Heilblatt',w:1,h:1,c:4,t:'support',ico:'herb',buff:'heal',bonus:4,stars:[[0,-1],[0,1]],desc:'Heilitems an den Sternen heilen +4.'},
+ hourglass:{n:'Sandglas',w:1,h:2,c:8,t:'support',ico:'gem',buff:'all',bonus:.25,stars:[[1,0],[1,1]],desc:'Aktive Items rechts laden 25 % schneller.'},
+ lens:{n:'Kritiklinse',w:1,h:1,c:7,t:'support',ico:'gem',buff:'crit',bonus:.22,stars:[[-1,0],[1,0]],desc:'Waffen an den Sternen erhalten +22 % Krit-Chance.'},
+ hammer:{n:'Schmiedesiegel',w:2,h:1,c:9,t:'support',ico:'stone',buff:'weapon',bonus:5,stars:[[0,1],[1,1]],desc:'Waffen unter dem Siegel erhalten +5 Schaden.'},
+ embercore:{n:'Glutkern',w:1,h:1,c:8,t:'support',ico:'wand',buff:'all',bonus:.2,stars:[[0,-1],[1,0],[0,1],[-1,0]],desc:'Aktive Items an den Sternen laden 20 % schneller.'},
+ // Materials and class-exclusive relics
+ ironwood:{n:'Eisenholz',w:2,h:1,c:4,t:'material',ico:'wood',desc:'Material für seltene Rezepte.'},
+ crystal:{n:'Frostsplitter',w:1,h:1,c:4,t:'material',ico:'gem',desc:'Material für Frostrezepte.'},
+ sap:{n:'Giftessenz',w:1,h:1,c:4,t:'material',ico:'potion',desc:'Material für Giftrezepte.'},
+ relicguard:{n:'Wächterkern',w:1,h:2,c:11,t:'guard',ico:'shield',cd:2.6,block:8,cls:'guardian',rarity:'epic',desc:'Klassenrelikt mit starker Rüstung.'},
+ relichunt:{n:'Jägersiegel',w:1,h:2,c:10,t:'weapon',ico:'fang',cd:1.5,d:5,sta:1,poison:3,cls:'hunter',rarity:'epic',desc:'Exklusive Giftwaffe.'},
+ relicmage:{n:'Phönixstab',w:1,h:4,c:14,t:'weapon',ico:'wand',cd:2.1,d:8,sta:2,burn:4,cls:'mage',rarity:'epic',desc:'Exklusiver Feuerstab.'},
+ relicwar:{n:'Berserkeraxt',w:2,h:3,c:15,t:'weapon',ico:'axe',cd:2.7,d:17,sta:3,cls:'warrior',rarity:'epic',desc:'Exklusive schwere Axt.'},
+ relicalc:{n:'Alchemistenkelch',w:2,h:2,c:11,t:'heal',ico:'potion',cd:3,heal:10,cls:'alchemist',rarity:'epic',desc:'Exklusives Heilrelikt.'},
+ relicduel:{n:'Duellantenklinge',w:1,h:3,c:12,t:'weapon',ico:'sword',cd:1.5,d:7,sta:1,crit:.25,cls:'duelist',rarity:'epic',desc:'Exklusive Krit-Waffe.'},
+ crown:{n:'Krone der Glut',w:2,h:2,c:18,t:'support',ico:'gem',buff:'weapon',bonus:6,stars:[[-1,0],[2,1],[0,2],[1,2]],rarity:'legendary',desc:'Waffen an den Sternen erhalten +6 Schaden.'}
+});
+CLASSES.frostmage={n:'Frostmagier',ico:'wand',hp:95,sta:11,start:['frostblade','gem','apple'],desc:'95 Leben · verlangsamt Gegner'};
+CLASSES.thornknight={n:'Dornenritter',ico:'shield',hp:110,sta:10,start:['blade','thorn','apple'],desc:'110 Leben · reflektiert Treffer'};
+Object.assign(ITEMS,{
+ froststaff:{n:'Eiszepter',w:1,h:4,c:14,t:'weapon',ico:'wand',cd:2.2,d:7,sta:2,frost:3,cls:'frostmage',desc:'Klassenwaffe mit starkem Frost.'},
+ thornmail:{n:'Rankenpanzer',w:2,h:3,c:14,t:'guard',ico:'armor',cd:3,block:9,thorns:6,cls:'thornknight',desc:'Reflektiert 6 Schaden und gibt Rüstung.'},
+ sunherb:{n:'Sonnenkraut',w:1,h:2,c:8,t:'heal',ico:'herb',cd:3,heal:7,rarity:'epic',desc:'Heilt regelmäßig.'}
+});
+RECIPES.push({a:['herb','coal'],out:'sunherb'},{a:['frostblade','crystal'],out:'froststaff'},{a:['thorn','plate'],out:'thornmail'});
+SHAPES.frostbow=['11','01','11'];SHAPES.crusher=['11','11','01'];SHAPES.reaver=['11','10','11'];SHAPES.relicwar=['11','11','10'];
+RECIPES.push(
+ {a:['blade','crystal'],out:'frostblade'},{a:['wand','crystal'],out:'blindwand'},
+ {a:['shield','crystal'],out:'iceguard'},{a:['dagger','sap'],out:'needle'},
+ {a:['fang','sap'],out:'relichunt'},{a:['blade','coal'],out:'emberknife'},
+ {a:['axe','ironwood'],out:'crusher'},{a:['whet','gem'],out:'rune'},
+ {a:['herb','gem'],out:'leaf'},{a:['clock','stone'],out:'hourglass'},
+ {a:['lucky','gem'],out:'lens'},{a:['flame','coal'],out:'sunblade'},
+ {a:['thorn','plate'],out:'mirror'},{a:['vamp','sap'],out:'reaver'},
+ {a:['apple','flask'],out:'bloodpotion'},{a:['rune','embercore'],out:'crown'}
+);
+// Rotated star coordinates may lie outside the item rectangle.
+function rotateOffset(x,y,w,h,rot){for(let i=0;i<rot%4;i++){[x,y]=[h-1-y,x];[w,h]=[h,w]}return [x,y]}
+function stars(it){if(it.x==null)return [];let d=ITEMS[it.key];if(!d.buff)return [];
+ let offsets=d.stars||[[-1,0],[d.w,0],[0,-1],[0,d.h]];
+ return offsets.map(([x,y])=>{let [a,b]=rotateOffset(x,y,d.w,d.h,it.rot);return [it.x+a,it.y+b]})
+}
+function starTargets(source,target){let cells=new Set(points(target).map(p=>p.join(',')));return stars(source).some(p=>cells.has(p.join(',')))}
+const POCKETS={
+ weapon:{n:'Waffentasche',desc:'Waffen in den neuen Feldern erhalten +2 Schaden.'},
+ heal:{n:'Kräutertasche',desc:'Heilitems in den neuen Feldern heilen +2.'},
+ speed:{n:'Runentasche',desc:'Aktive Items in den neuen Feldern laden 10 % schneller.'}
+};
+modifiers=function(it,items,pockets=[]){let d=ITEMS[it.key],damage=0,heal=0,speed=0,crit=0,links=0;
+ if(it.x==null)return {damage,heal,speed,crit,links};
+ for(let other of items){if(other.id===it.id||other.x==null||!starTargets(other,it))continue;
+ let b=ITEMS[other.key];
+ if(b.buff==='weapon'&&d.t==='weapon'){damage+=b.bonus;links++}
+ if(b.buff==='heal'&&(d.t==='heal'||d.heal)){heal+=b.bonus;links++}
+ if(b.buff==='crit'&&d.t==='weapon'){crit+=b.bonus;links++}
+ if(b.buff==='all'&&d.cd){speed+=b.bonus;links++}}
+ for(let p of pockets){let keys=new Set(p.cells.map(c=>c.join(',')));
+ if(!points(it).some(c=>keys.has(c.join(','))))continue;
+ if(p.kind==='weapon'&&d.t==='weapon'){damage+=2;links++}
+ if(p.kind==='heal'&&(d.t==='heal'||d.heal)){heal+=2;links++}
+ if(p.kind==='speed'&&d.cd){speed+=.1;links++}}
+ if(it.quality==='fine'){if(d.t==='weapon')damage+=1;else if(d.t==='heal')heal+=1;else if(d.cd)speed+=.05}
+ if(it.quality==='master'){if(d.t==='weapon')damage+=2;else if(d.t==='heal')heal+=2;else if(d.cd)speed+=.1}
+ return {damage,heal,speed,crit,links}
+};
+const baseNewRun=newRun;
+newRun=function(cls,seed=Date.now()>>>0,gameMode='classic'){let s=baseNewRun(cls,seed);s.version=2;s.gameMode=Object.hasOwn(MODES,gameMode)?gameMode:'classic';s.pockets=[];s.discovered=[];s.shopLevel=1;s.tour=0;s.tournamentSeed=seed;s.round=1;
+ if(s.gameMode==='challenge'){s.bw=4;s.bh=5;s.items=[];for(let k of CLASSES[cls].start)addItem(s,k,findSpot(s,k))}
+ rollShop(s);return s};
+function rarityOf(k){let d=ITEMS[k];return d.rarity|| (d.c>=13?'epic':d.c>=9?'rare':d.c>=5?'uncommon':'common')}
+const RARITY_NAMES={common:'Gewöhnlich',uncommon:'Ungewöhnlich',rare:'Selten',epic:'Episch',legendary:'Legendär'};
+rollShop=function(s){let r=rng(s.seed++),pool=Object.keys(ITEMS).filter(k=>!ITEMS[k].cls||ITEMS[k].cls===s.cls);
+ let weights={common:50,uncommon:30,rare:15,epic:5+(s.shopLevel||1)*2,legendary:(s.shopLevel||1)};
+ let weighted=pool.map(k=>[k,weights[rarityOf(k)]]),sum=weighted.reduce((a,v)=>a+v[1],0);
+ function pick(){let n=r()*sum;for(let [k,w] of weighted){n-=w;if(n<0)return k}return pool[0]}
+ s.shop=s.shop.map(old=>{if(old&&old.lock)return old;
+ let key=pick(),q=r(),level=s.shopLevel||1,quality=q<.035*level?'master':q<.18*level?'fine':'normal';
+ return {key,lock:false,quality,discount:r()<.12?2:0}})};
+buy=function(s,slot){let o=s.shop[slot];if(!o||s.gold<offerCost(o))return false;s.gold-=offerCost(o);let it=addItem(s,o.key,findSpot(s,o.key));it.quality=o.quality||'normal';s.shop[slot]=null;return true};
+function offerCost(o){return Math.max(1,ITEMS[o.key].c+(o.quality==='fine'?2:o.quality==='master'?4:0)-(o.discount||0))}
+function limits(s){return s.gameMode==='challenge'?[5,6]:[8,8]}
+expansionCost=function(s){return 5+Math.floor((s.bw+s.bh-11)*2.5)};
+expand=function(s,kind='speed'){let [mw,mh]=limits(s);if(s.bw>=mw&&s.bh>=mh||!Object.hasOwn(POCKETS,kind))return false;
+ let cost=expansionCost(s);if(s.gold<cost)return false;s.gold-=cost;let cells=[];
+ if(s.bw<mw&&(s.bw<=s.bh-1||s.bh===mh)){for(let y=0;y<s.bh;y++)cells.push([s.bw,y]);s.bw++}
+ else{for(let x=0;x<s.bw;x++)cells.push([x,s.bh]);s.bh++}
+ s.pockets??=[];s.pockets.push({kind,cells});return true};
+function adjacentRecipes(s){let out=[];for(let [index,r] of RECIPES.entries()){let candidates=s.items.filter(i=>i.x!=null&&i.key===r.a[0]);
+ for(let a of candidates){let b=s.items.find(i=>i.id!==a.id&&i.x!=null&&i.key===r.a[1]&&adjacent(a,i));if(b)out.push({index,ids:[a.id,b.id]})}}return out}
+function craftPair(s,index,ids){let r=RECIPES[index];if(!r||ids.length!==2)return false;let pair=ids.map(id=>s.items.find(i=>i.id===id));if(pair.some(i=>!i)||pair[0].id===pair[1].id||!r.a.every((k,j)=>pair[j].key===k)||!adjacent(...pair))return false;
+ s.items=s.items.filter(i=>!ids.includes(i.id));let spot=findSpot(s,r.out);addItem(s,r.out,spot);s.discovered??=[];if(!s.discovered.includes(index))s.discovered.push(index);return true}
+const baseOpponent=opponent;
+opponent=function(s){let e=baseOpponent(s);e.pockets=[];e.boss=s.gameMode==='boss'&&s.round%3===0;
+ if(s.gameMode==='endless'||s.gameMode==='boss'){let extra=Math.min(100,Math.max(0,s.round-10)*3);e.hp+=extra}
+ if(e.boss){e.name='Boss · '+e.name;e.hp=Math.round(e.hp*1.35);e.bossPower=1.3}
+ let r=rng(s.seed+s.round*19);let pool=['frostblade','rune','leaf','hourglass','needle','mirror','iceguard','emberknife','reaver','lucky'];
+ for(let j=0;j<Math.min(5,Math.floor(s.round/3));j++){let k=pool[Math.floor(r()*pool.length)],spot=findSpot(e,k);if(spot)addItem(e,k,spot)}
+ return e};
+finishRound=function(s,won){if(won)s.wins++;else s.losses++;s.history.push(won);s.gold+=4+Math.floor(s.round/3)+(won?2:0);s.round++;
+ if(s.gameMode==='tournament'){s.tour=won?s.tour+1:0;s.phase=!won?'lost':s.tour>=2?'won':'prep'}
+ else s.phase=s.losses>=5?'lost':s.gameMode!=='endless'&&s.wins>=10?'won':'prep';
+ if(s.phase==='prep')rollShop(s)};
+const ABILITIES={
+ guardian:{n:'Eiserner Stand',cd:9,armor:12},
+ hunter:{n:'Jagdfieber',cd:10,poison:3},
+ mage:{n:'Flammenstoß',cd:9,burn:4},
+ warrior:{n:'Kampfrausch',cd:10,power:4},
+ alchemist:{n:'Lebensessenz',cd:8,heal:12},
+ duelist:{n:'Nebeltritt',cd:9,blind:2}
+};
+ABILITIES.frostmage={n:'Frostnova',cd:8,frost:4};
+ABILITIES.thornknight={n:'Dornenwall',cd:9,armor:8,thorns:2};
+const baseV2Opponent=opponent;
+opponent=function(s){
+ if(s.gameMode==='tournament'&&s.tour===1){
+  let seed=s.tournamentSeed||s.seed;
+  let a=baseV2Opponent({...s,gameMode:'classic',seed,round:4});
+  let b=baseV2Opponent({...s,gameMode:'classic',seed:seed^0x761ac,round:5});
+  let result=simulate({...s,cls:a.cls,items:a.items,pockets:[]},b,seed);
+  let winner=result.won?a:b;winner.name='Turnierfinale · '+winner.name;return winner;
+ }
+ let e=baseV2Opponent(s);if(s.gameMode==='tournament')e.name='Halbfinale · '+e.name;return e
+};
+simulate=function(s,e,seed=s.seed){
+ let random=rng(seed),events=[],time=0;
+ function build(name,cls,hp,items,pockets=[],power=1){
+  return {name,cls,max:hp,hp,sta:CLASSES[cls].sta,maxSta:CLASSES[cls].sta,
+   armor:0,poison:0,burn:0,frost:0,blind:0,power:0,thorns:0,rage:false,bossEnraged:false,bossNext:7,scale:power,
+   abilityNext:ABILITIES[cls].cd,
+   active:items.filter(i=>i.x!=null).map(i=>({it:i,d:ITEMS[i.key],mod:modifiers(i,items,pockets),next:ITEMS[i.key].cd||0,used:false})),
+   stats:{damage:0,healing:0,armor:0,blocked:0,misses:0,crits:0,items:{}}}
+ }
+ let a=build(CLASSES[s.cls].n,s.cls,CLASSES[s.cls].hp,s.items,s.pockets),
+ b=build(e.name,e.cls,e.hp,e.items,e.pockets,e.bossPower||1);
+ function snap(f){return {hp:f.hp,armor:f.armor,sta:+f.sta.toFixed(1),poison:f.poison,burn:f.burn,frost:f.frost,blind:f.blind,power:f.power}}
+ function emit(msg,fx=null,side=null){events.push({t:+time.toFixed(1),msg,fx,side,a:snap(a),b:snap(b)})}
+ function side(f){return f===a?'a':'b'}
+ function record(f,key,type,n){let row=f.stats.items[key]??={damage:0,healing:0,armor:0};row[type]+=n;f.stats[type]+=n}
+ function damage(target,n){let block=Math.min(target.armor,n);target.armor-=block;target.hp=Math.max(0,target.hp-(n-block));target.stats.blocked+=block;return block}
+ function heal(f,n,key){let h=Math.min(f.max-f.hp,n);f.hp+=h;record(f,key,'healing',h);return h}
+ function ability(f,target){
+  let d=ABILITIES[f.cls];if(time+1e-8<f.abilityNext)return;
+  f.abilityNext=time+d.cd;
+  if(d.armor){f.armor+=d.armor;record(f,d.n,'armor',d.armor)}
+  if(d.poison)target.poison+=d.poison;if(d.burn)target.burn+=d.burn;
+  if(d.frost)target.frost+=d.frost;if(d.thorns)f.thorns+=d.thorns;if(d.power)f.power+=d.power;if(d.heal)heal(f,d.heal,d.n);if(d.blind)target.blind+=d.blind;
+  emit(f.name+' nutzt '+d.n+'.','ability',side(f))
+ }
+ emit('Der Kampf beginnt.');
+ for(let tick=1;tick<=900&&a.hp>0&&b.hp>0;tick++){
+  time=tick/10;for(let f of [a,b])f.sta=Math.min(f.maxSta,f.sta+.085);
+  if(tick%10===0){
+   for(let f of [a,b]){let n=f.poison+f.burn;if(n){f.hp=Math.max(0,f.hp-n);f.burn=Math.max(0,f.burn-1);emit(f.name+' erleidet '+n+' Zustandsschaden.','status',side(f))}
+    f.frost=Math.max(0,f.frost-1)}
+  }
+  if(a.hp<=0||b.hp<=0)break;
+  let order=random()<.5?[[a,b],[b,a]]:[[b,a],[a,b]];
+  for(let [f,target] of order){
+   if(f.hp<=0||target.hp<=0)break;
+   if(f.scale>1&&time>=f.bossNext){f.bossNext=time+7;f.armor+=10;emit(f.name+' aktiviert Bossbarriere.','armor',side(f))}
+   if(f.scale>1&&!f.bossEnraged&&f.hp<=f.max*.5){f.bossEnraged=true;f.power+=5;emit(f.name+' gerät in Zorn.','ability',side(f))}
+   if(f.cls==='warrior'&&!f.rage&&f.hp<=f.max*.35){f.rage=true;f.power+=5;emit(f.name+' entfesselt Berserkerwut.','ability',side(f))}
+   ability(f,target);
+   for(let v of f.active){
+    if(f.hp<=0||target.hp<=0)break;
+    let {d,mod,it}=v;
+    if(d.t==='potion'&&!v.used&&((d.heal&&f.hp<=f.max*.4)||(d.energy&&f.sta<3)||(d.block&&f.hp<=f.max*.6)||(d.cleanse&&(f.poison||f.burn||f.frost||f.blind)))){
+     v.used=true;if(d.heal)heal(f,d.heal+mod.heal,d.n);if(d.energy)f.sta=Math.min(f.maxSta,f.sta+d.energy);
+     if(d.block){f.armor+=d.block;record(f,d.n,'armor',d.block)}
+     if(d.cleanse)f.poison=f.burn=f.frost=f.blind=0;
+     emit(f.name+' nutzt '+d.n+'.','potion',side(f));continue
+    }
+    if(!d.cd||time+1e-8<v.next)continue;
+    let fx='heal',msg='';
+    if(d.t==='weapon'){
+     if(f.sta<d.sta){v.next=time+.2;continue}f.sta-=d.sta;
+     if(f.blind>0&&random()<Math.min(.7,f.blind*.15)){
+      f.blind--;f.stats.misses++;emit(f.name+' verfehlt mit '+d.n+'.','miss',side(f));
+     }else{
+      let n=Math.round((d.d+mod.damage+f.power)*f.scale),crit=random()<(.08+(d.crit||0)+mod.crit);
+      if(crit){n=Math.round(n*1.5);f.stats.crits++}
+      let block=damage(target,n);record(f,d.n,'damage',n-block);
+      target.poison+=d.poison||0;target.burn+=d.burn||0;target.frost+=d.frost||0;target.blind+=d.blind||0;
+      if(d.leech)heal(f,d.leech,d.n);
+      let thorn=target.thorns+target.active.reduce((n,z)=>n+(z.d.thorns||0),0);f.hp=Math.max(0,f.hp-thorn);
+      emit(f.name+' · '+d.n+': '+n+' Schaden'+(crit?' (Kritisch)':'')+(block?' · '+block+' geblockt':'')+(thorn?' · '+thorn+' reflektiert':'')+'.',crit?'crit':'attack',side(f))
+     }
+    }else if(d.t==='guard'){
+     f.armor+=d.block;record(f,d.n,'armor',d.block);
+     if(d.frost)target.frost+=d.frost;
+     emit(f.name+' · '+d.n+': +'+d.block+' Rüstung.','armor',side(f))
+    }else if(d.t==='heal'){
+     let h=heal(f,d.heal+mod.heal,d.n);emit(f.name+' · '+d.n+': +'+h+' Leben.','heal',side(f))
+    }
+    v.next=time+d.cd*(1+Math.min(1.5,f.frost*.12))/(1+mod.speed)
+   }
+  }
+ }
+ let won=a.hp>b.hp;emit(won?'Sieg!':'Niederlage.','end');
+ return {events,won,duration:time,amax:a.max,bmax:b.max,enemy:e,stats:{a:a.stats,b:b.stats}}
+};
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let state=null,selected=null,rotation=0,mode='',timer=null,toastTimer=null,battle=null,rival=null,soundOn=false,audioCtx=null;
+const iconPaths={
+ sword:'<path d="M29 4 22 8 9 25 14 29 30 12Z" fill="#b9c9d6"/><path d="M27 8 12 27" stroke="#71889b"/><path d="m6 22 13 10-3 3L3 25Z" fill="#c29450"/><path d="m9 29-6 7 3 2 7-7Z" fill="#996342"/>',
+ dagger:'<path d="M28 5 18 10 10 25 15 28 27 15Z" fill="#b5d2de"/><path d="m6 23 14 8-2 4-14-8Z" fill="#c99d5c"/><path d="m10 29-7 7 4 3 7-8Z" fill="#986344"/>',
+ axe:'<path d="m8 36 15-30 4 2-15 30Z" fill="#95643e"/><path d="M20 9 30 4Q40 13 32 23L23 19 25 13 18 15Z" fill="#aebec9"/>',
+ wand:'<path d="m5 36 19-25 4 3L9 39Z" fill="#a4764c"/><path d="M26 2 30 9 38 11 31 16 31 23 24 18 17 20 20 12 18 6Z" fill="#e58a51"/><circle cx="27" cy="12" r="4" fill="#ffe59a"/>',
+ fang:'<path d="M9 33Q26 26 31 5 37 21 20 34Z" fill="#a8d7a1"/><path d="m5 28 15 7-3 4-14-7Z" fill="#cba360"/>',
+ shield:'<path d="M20 3 35 9 33 23Q29 33 20 38 9 32 6 22L5 9Z" fill="#9c7248"/><path d="M20 7 30 12 28 23 20 33 12 23 10 12Z" fill="#748da5"/><path d="M20 10v19M13 18h14" stroke="#c7d6df" stroke-width="2"/>',
+ armor:'<path d="m12 4 8 5 8-5 9 10-6 8-4-3 2 15H11l2-15-5 3-5-8Z" fill="#9eb3c5"/><path d="m13 14 7 4 7-4M13 23l7 4 7-4" fill="none"/>',
+ apple:'<path d="M20 12C2 4 2 26 12 34Q18 38 20 34 29 40 35 24 42 5 20 12Z" fill="#d85e53"/><path d="m20 13 1-9" stroke="#a88652" stroke-width="3"/><path d="M22 8Q27 0 34 4 30 12 22 8" fill="#81b779"/>',
+ herb:'<path d="M9 37 29 4" stroke="#83b985" stroke-width="3"/><path d="M17 25Q3 24 5 13 18 13 19 21M23 15Q19 3 28 2 34 10 23 15M17 27Q25 16 36 18 33 29 17 27" fill="#7ebc83"/>',
+ potion:'<path d="M15 4h10v10Q37 21 33 32 30 38 10 35 2 29 9 20l6-6Z" fill="#9e8aca"/><path d="M9 23Q20 18 32 23l1 7Q28 37 12 33Z" fill="#c66d9c"/><path d="M14 3h12v5H14Z" fill="#c69a62"/>',
+ stone:'<path d="m4 24 8-16 15-3 10 15-6 14-18 2Z" fill="#8d9ba9"/><path d="m12 8 8 14 17-2M20 22l-7 14" fill="none"/>',
+ gem:'<path d="m12 4 17 1 8 11-17 22L3 16Z" fill="#a38de4"/><path d="m3 16 34 0M12 4l8 34 9-33" fill="none"/>',
+ wood:'<path d="m4 15 23-10 10 9-2 13-25 9-8-9Z" fill="#a9784b"/><path d="m4 15 9 8 24-9M13 23l-3 13" fill="none"/>'
+};
+function numbers(d){return [d.d?'Schaden '+d.d:'',d.sta?'Ausdauer '+d.sta:'',d.block?'Rüstung +'+d.block:'',d.heal?'Heilung '+d.heal:'',d.poison?'Gift +'+d.poison:'',d.burn?'Brennen +'+d.burn:'',d.cd?d.cd+' s':''].filter(Boolean).join(' · ')}
+function icon(k){return '<svg viewBox="0 0 40 40" aria-hidden="true" stroke="#26303b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">'+(iconPaths[k]||iconPaths.gem)+'</svg>'}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2600)}
+function modal(html,m){mode=m;$('overlay').innerHTML='<section class="modal" role="dialog" aria-modal="true">'+html+'</section>';$('overlay').classList.remove('hidden')}
+function closeModal(){if(mode==='battle'||mode==='loot')return;$('overlay').classList.add('hidden');mode=''}
+function choose(){modal('<div class="eyebrow">Neuer Durchlauf</div><h2>Wähle deine Klasse</h2><p>Spielmodus wählen und anschließend eine Klasse auswählen.</p><div class="actions"><select id="gamemode" aria-label="Spielmodus">'+Object.entries(MODES).map(([k,v])=>'<option value="'+k+'">'+v[0]+' · '+v[1]+'</option>').join('')+'</select></div><div class="classes">'+Object.entries(CLASSES).map(([k,c])=>'<button class="classcard" data-class="'+k+'">'+icon(c.ico)+'<strong>'+c.n+'</strong><span class="sub">'+c.desc+'</span><span class="tag">Fähigkeit: '+ABILITIES[k].n+'</span><span class="tag">Start: '+c.start.map(i=>ITEMS[i].n).join(', ')+'</span></button>').join('')+'</div>'+(state?'<button data-close>Abbrechen</button>':''),'choose')}
+function help(){modal('<div class="eyebrow">Spielanleitung</div><h2>So funktioniert Packbound</h2><ul><li>Kaufe Items im Laden. Sie landen im Rucksack oder im Vorrat, falls kein Platz frei ist.</li><li>Klicke ein Item an und danach auf eine freie Rasterzelle. Mit R oder „Drehen“ änderst du seine Ausrichtung. Ziehen mit der Maus geht ebenfalls.</li><li>Items im Vorrat kämpfen nicht mit. Sternfelder von Runen und Kristallen verstärken passende Items.</li><li>Mit „Crafting“ kombinierst du Zutaten aus Rucksack und Vorrat. Das Ergebnis wird nach Möglichkeit platziert.</li><li>Erweitere den Rucksack gegen Gold. Ein Shop-Angebot mit Schloss bleibt beim Neuwürfeln erhalten.</li><li>Im Kampf laufen alle Aktionen automatisch. Waffen verbrauchen Ausdauer, die sich langsam erholt. Rüstung blockt Schaden. Gift wirkt jede Sekunde, Brennen klingt ab.</li><li>Gegner sind lokal generierte Builds. Klassisch gewinnt man mit 10 Siegen. Endlos läuft bis zur fünften Niederlage. Bossjagd bringt alle drei Runden einen Boss, Enge Kammer begrenzt den Platz, Turnier hat Halbfinale und Finale.</li></ul><button class="primary" data-close>Verstanden</button>','help')}
+function render(){if(!state)return;let s=state;
+$('stats').innerHTML='<span class="pill">'+MODES[s.gameMode||'classic'][0]+'</span><span class="pill">Runde <b>'+s.round+'</b></span><span class="pill">Gold <b>'+s.gold+'</b></span><span class="pill">Siege <b>'+s.wins+(s.gameMode==='endless'?'':'/10')+'</b></span><span class="pill">Niederlagen <b>'+s.losses+'/5</b></span>';
+let sel=s.items.find(i=>i.id===selected);
+let board='';for(let y=0;y<8;y++)for(let x=0;x<8;x++){let pocket=(s.pockets||[]).find(p=>p.cells.some(c=>c[0]===x&&c[1]===y));board+='<div title="'+(pocket?POCKETS[pocket.kind].n:'')+'" class="cell '+(pocket?'pocket-'+pocket.kind:x>=s.bw||y>=s.bh?'locked':'')+'" data-cell="'+x+','+y+'"></div>';}
+for(let it of s.items.filter(i=>i.x!=null)){let d=ITEMS[it.key],[w,h]=dims(it.key,it.rot),m=modifiers(it,s.items,s.pockets);board+='<div draggable="true" tabindex="0" role="button" aria-label="'+d.n+'" data-item="'+it.id+'" class="item rarity-'+rarityOf(it.key)+' q-'+(it.quality||'normal')+' '+(selected===it.id?'selected ':'')+(m.links?'linked':'')+'" style="--turn:'+(it.rot*90)+'deg;clip-path:'+shapeClip(it.key,it.rot)+';--rarity:'+TYPECOL[d.t]+';left:calc(var(--cell) * '+it.x+' + 1px);top:calc(var(--cell) * '+it.y+' + 1px);width:calc(var(--cell) * '+w+' - 2px);height:calc(var(--cell) * '+h+' - 2px)">'+icon(d.ico)+'<span class="iname">'+d.n+'</span></div>'}
+board+=starOverlay(s,sel);
+let stash=s.items.filter(i=>i.x==null).map(i=>'<button data-select="'+i.id+'" class="'+(selected===i.id?'active':'')+'">'+icon(ITEMS[i.key].ico)+ITEMS[i.key].n+'</button>').join('');
+let details='<p class="sub">Wähle ein Item aus, um es zu bewegen oder zu verkaufen.</p>';
+if(sel){let d=ITEMS[sel.key],m=modifiers(sel,s.items,s.pockets),[w,h]=dims(sel.key,rotation);details='<h3>'+d.n+' <span class="tag">'+w+' × '+h+'</span></h3><p class="sub">'+d.desc+' '+numbers(d)+(m.links?' · '+m.links+' aktive Nachbarschaftsboni':'')+'</p><div class="actions"><button data-act="rotate">↻ Drehen (R)</button><button data-act="stash">In Vorrat</button><button data-act="sell">Verkaufen +'+Math.max(1,Math.floor(d.c/2))+'</button><button data-act="deselect">Abwählen</button></div>'}
+let shop=s.shop.map((o,i)=>{if(!o)return '<div class="card"><span class="sub">Verkauft</span></div>';let d=ITEMS[o.key];return '<div class="card rarity-'+rarityOf(o.key)+' q-'+(o.quality||'normal')+'" title="'+numbers(d)+'" style="--rarity:'+TYPECOL[d.t]+'"><div class="cardhead"><span class="icon">'+icon(d.ico)+'</span><strong>'+d.n+'</strong></div><div class="desc">'+d.desc+'<br><span class="numbers">'+numbers(d)+'</span>'+compare(d,s)+'</div><div class="cardfoot"><span class="price">'+offerCost(o)+' G '+(o.discount?'· Rabatt':'')+' · '+RARITY_NAMES[rarityOf(o.key)]+' · '+qualityLabel(o.quality)+'</span><button data-buy="'+i+'" '+(s.gold<offerCost(o)?'disabled':'')+'>Kaufen</button><button title="Angebot sperren" aria-label="Angebot sperren" data-lock="'+i+'" class="'+(o.lock?'active':'')+'">'+(o.lock?'🔒':'🔓')+'</button></div></div>'}).join('');
+$('main').innerHTML='<div class="layout"><div class="stack"><section class="panel"><div class="eyebrow">Ausrüstung · '+CLASSES[s.cls].n+'</div><h2>Dein Rucksack</h2><p class="sub">Item auswählen und auf eine freie Zelle setzen. ✦ markiert aktive Boni.</p><div class="boardwrap"><div class="board" id="board">'+board+'</div></div><div class="actions"><button data-act="expand" '+((s.bw>=limits(s)[0]&&s.bh>=limits(s)[1])||s.gold<expansionCost(s)?'disabled':'')+'>Rucksack erweitern '+(s.bw>=limits(s)[0]&&s.bh>=limits(s)[1]?'· maximal':'· '+expansionCost(s)+' G')+'</button><span class="tag">'+s.bw+' × '+s.bh+' Felder</span></div><div class="sep"></div><div class="detail">'+details+'</div><div class="sep"></div><h3>Vorrat</h3><div class="stash">'+(stash||'<span class="sub">Leer</span>')+'</div></section><section class="panel"><div class="eyebrow">Vorbereitung</div><div class="battlebar"><button class="primary" data-act="fight">⚔ Kampf starten</button><button data-act="craft">Crafting</button></div><p class="sub" style="margin-top:8px">'+(rival?'Nächster Gegner: importierter Build · '+CLASSES[rival.cls].n:s.gameMode==='boss'&&s.round%3===0?'Bosskampf steht bevor.':s.gameMode==='tournament'?(s.tour?'Turnierfinale':'Halbfinale'):'Nächster Kampf gegen einen generierten Gegner.') +'</p><div class="actions"><button id="sharebuild">Build exportieren</button><button id="rivalimport">Gegner importieren</button><button id="publish">Build an Server senden</button><button id="fetchrival">Online-Gegner laden</button>' + (rival?'<button id="rivalclear">Gegner entfernen</button>':'') + '</div><div class="sep"></div><h3>Verlauf</h3><div class="row">'+(s.history.map((v,i)=>'<span class="tag" style="color:'+(v?'var(--mint)':'var(--red)')+'">'+(i+1)+' · '+(v?'S':'N')+'</span>').join('')||'<span class="sub">Noch keine Kämpfe</span>')+'</div></section></div><div class="stack"><section class="panel"><div class="eyebrow">Händler</div><div class="row" style="justify-content:space-between"><h2>Shop</h2><button data-act="reroll" '+(s.gold<1?'disabled':'')+'>Neu würfeln · 1 G</button></div><div class="shop">'+shop+'</div><div class="actions"><button data-act="shopupgrade" '+(s.shopLevel>=3||s.gold<shopUpgradeCost(s)?'disabled':'')+'>Shop-Stufe '+s.shopLevel+' · Upgrade '+shopUpgradeCost(s)+' G</button></div></section><section class="panel"><h3>Synergien</h3><p class="sub">Wähle ein Unterstützungsitem aus, um seine Sternfelder zu sehen. Passende Items auf diesen Feldern erhalten Boni. Taschen wirken bei Berührung.</p></section></div></div>';
+}
+function selectItem(id){let it=state.items.find(i=>i.id===id);if(!it)return;selected=id;rotation=it.rot;render()}
+// Prefer the current top-left corner, then the nearest free position.
+function rotationPosition(it,rot){
+ if(it.x==null)return {x:null,y:null};
+ let best=null,dist=Infinity;
+ for(let y=0;y<state.bh;y++)for(let x=0;x<state.bw;x++){
+   let d=Math.abs(x-it.x)+Math.abs(y-it.y);
+   if(d<dist&&fits(state,it.key,rot,x,y,it.id)){best={x,y};dist=d}
+ }
+ return best;
+}
+function commitRotation(it,rot,pos){it.rot=rot;it.x=pos.x;it.y=pos.y;rotation=rot;render()}
+function rotateSelected(it){
+ let rot=(it.rot+1)%4,pos=rotationPosition(it,rot);
+ if(!pos){toast('Kein Platz zum Drehen. Verschiebe das Item zuerst.');return}
+ commitRotation(it,rot,pos);
+}
+function place(x,y){let it=state.items.find(i=>i.id===selected);if(!it)return false;if(!fits(state,it.key,rotation,x,y,it.id)){toast('Hier ist kein Platz.');return false}it.x=x;it.y=y;it.rot=rotation;selected=null;render();offerNearbyCraft(it.id);return true}
+function compare(d,s){let field=d.t==='weapon'?'d':d.t==='heal'?'heal':d.t==='guard'?'block':null;if(!field)return '';let own=s.items.filter(i=>i.x!=null&&ITEMS[i.key].t===d.t).map(i=>ITEMS[i.key][field]||0);if(!own.length)return '';let delta=(d[field]||0)-Math.max(...own);return '<br><span class="compare">Basiswert '+(delta>0?'+':'')+delta+' ggü. bestem ausgerüsteten Item</span>'}
+function qualityLabel(q){return q==='master'?'Meisterhaft':q==='fine'?'Verfeinert':'Gewöhnlich'}
+function shopUpgradeCost(s){return 6+s.shopLevel*4}
+function starOverlay(s,sel){if(!sel||sel.x==null||!ITEMS[sel.key].buff)return '';
+ let coords=stars(sel).filter(([x,y])=>x>=0&&y>=0&&x<8&&y<8);
+ let marks=coords.map(([x,y])=>'<span class="starMark" style="left:calc(var(--cell) * '+x+');top:calc(var(--cell) * '+y+')">★</span>').join('');
+ let [w,h]=dims(sel.key,sel.rot),cx=sel.x+w/2,cy=sel.y+h/2;
+ let lines=coords.map(([x,y])=>'<line x1="'+cx+'" y1="'+cy+'" x2="'+(x+.5)+'" y2="'+(y+.5)+'"/>').join('');
+ return '<svg class="starLines" viewBox="0 0 8 8" preserveAspectRatio="none">'+lines+'</svg>'+marks
+}
+function offerNearbyCraft(id){let matches=adjacentRecipes(state).filter(m=>m.ids.includes(id));if(!matches.length)return;
+ modal('<div class="eyebrow">Rezept entdeckt</div><h2>Items verbinden?</h2><p>Die angrenzenden Zutaten können kombiniert werden.</p>'+matches.map(m=>'<div class="recipe"><button data-pair="'+m.index+':'+m.ids.join(',')+'">'+RECIPES[m.index].a.map(k=>ITEMS[k].n).join(' + ')+' → '+ITEMS[RECIPES[m.index].out].n+'</button></div>').join('')+'<div class="actions"><button data-close>Behalten</button></div>','pair')
+}
+function rollLocalLoot(won,enemy,boss){
+ if(!won||Math.random()>(boss?1:.2))return null;
+ let pool=(enemy.items||[]).filter(i=>i.x!=null&&ITEMS[i.key]&&ITEMS[i.key].t!=='material').map(i=>({key:i.key,quality:['normal','fine','master'].includes(i.quality)?i.quality:'normal'}));
+ for(let n=pool.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[pool[n],pool[j]]=[pool[j],pool[n]]}
+ return pool.length?{items:pool.slice(0,boss?3:1),choice:!!boss}:null;
+}
+function showLoot(){
+ let loot=state?.pendingLoot;if(!loot)return;
+ modal('<div class="eyebrow">Kampfbeute</div><h2>Beute gefunden</h2><p>Wähle ein Item für deinen Rucksack oder Vorrat.</p>'+
+ (['arena','live','challenge'].includes(loot.source)?'<p class="notice">Du erhältst eine Kopie. Dieser Durchlauf ist danach von der Rangliste ausgeschlossen.</p>':'')+'<div class="menuGrid">'+
+ loot.items.map((i,n)=>'<button data-loot="'+n+'">'+icon(ITEMS[i.key].ico)+'<strong>'+ITEMS[i.key].n+'</strong><small>'+qualityLabel(i.quality)+'</small></button>').join('')+
+ '</div><div class="actions"><button data-loot="-1">Beute zurücklassen</button></div>','loot');
+}
+function afterLoot(){
+ mode='';$('overlay').classList.add('hidden');render();
+ if(state.phase!=='prep')modal('<div class="eyebrow">Durchlauf beendet</div><h2>'+(state.phase==='won'?'Arena gemeistert!':'Der Durchlauf ist vorbei')+'</h2><p>'+state.wins+' Siege · '+state.losses+' Niederlagen</p><button class="primary" data-act="new">Neuer Durchlauf</button>','end');
+}
+function claimLocalLoot(choice){
+ let loot=state?.pendingLoot;if(!loot||!Number.isInteger(choice)||choice< -1||choice>=loot.items.length)return;
+ if(choice>=0){
+   if(state.items.length>=120){toast('Vorrat voll. Bitte Beute zurücklassen.');return}
+   let i=loot.items[choice];let item=addItem(state,i.key,findSpot(state,i.key));item.quality=i.quality;
+ }
+ delete state.pendingLoot;afterLoot();
+}
+function craftModal(){let matches=adjacentRecipes(state);let rows=RECIPES.map((r,i)=>{
+ let known=i<3||(state.discovered||[]).includes(i),pair=matches.find(m=>m.index===i);
+ if(!known&&!pair)return '<div class="recipe muted">Unbekanntes Rezept · Zutaten im Rucksack verbinden</div>';
+ return '<div class="recipe"><div class="row"><strong>'+r.a.map(k=>ITEMS[k].n).join(' + ')+' → '+ITEMS[r.out].n+'</strong>'+(pair?'<button data-pair="'+i+':'+pair.ids.join(',')+'">Herstellen</button>':'<span class="tag">Zutaten aneinanderlegen</span>')+'</div></div>'}).join('');
+ modal('<div class="eyebrow">Werkstatt</div><h2>Rezeptbuch</h2><p>Lege passende Zutaten im Rucksack aneinander, um Rezepte zu entdecken.</p>'+rows+'<div class="actions"><button data-close>Schließen</button></div>','craft')}
+function pocketModal(){modal('<div class="eyebrow">Rucksack</div><h2>Tasche hinzufügen</h2><p>Die neuen Felder erhalten den gewählten Bonus. Kosten '+expansionCost(state)+' G.</p><div class="classes">'+Object.entries(POCKETS).map(([k,p])=>'<button class="classcard" data-pocket="'+k+'"><strong>'+p.n+'</strong><span class="sub">'+p.desc+'</span></button>').join('')+'</div><button data-close>Abbrechen</button>','pocket')}
+function tone(freq=440){if(!soundOn)return;try{audioCtx??=new AudioContext();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.1)}catch{}}
+function startBattle(){if(!state||state.phase!=='prep'||state.pendingLoot)return;selected=null;let enemy=rival?{...rival,name:"Fremder "+CLASSES[rival.cls].n,hp:CLASSES[rival.cls].hp}:opponent(state);rival=null;let res=simulate(state,enemy,(state.seed+state.round*7919)>>>0);battle={res,enemy,pos:0,clock:0,rate:1,paused:false,done:false};modal('<div class="arenaTheme theme'+(state.round%3)+'"><div class="eyebrow">Arena · Runde '+state.round+'</div><h2>Kampfprotokoll</h2><div class="fight" id="arenaFight"><div class="fighter" id="fa"></div><div class="fighter enemy" id="fb"></div></div><div class="row"><button id="pause">Pause</button><button id="speed">Tempo 1×</button><button id="skip">Vorspulen</button><span class="sub" id="clock"></span></div><div class="log" id="log" style="margin-top:8px"></div></div><div id="fightstats"></div><div class="actions"><button id="continue" class="primary hidden">Weiter</button></div>','battle');paintFight();timer=setInterval(()=>{if(!battle||battle.paused||battle.done)return;battle.clock+=.1*battle.rate;advanceFight(battle.clock)},100)}
+function avatar(cls){let palette={guardian:'#83a4bf',hunter:'#80b090',mage:'#d48657',warrior:'#bd9361',alchemist:'#a493d2',duelist:'#bf8298'},col=palette[cls]||'#83a4bf';
+return '<svg class="avatar" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="99" rx="48" ry="6" fill="#101722" opacity=".65"/><g stroke="#17212e" stroke-width="2.5" stroke-linejoin="round"><path d="M56 77 48 98 68 98 79 78 91 98 111 98 103 76Z" fill="#637489"/><path d="M48 53Q80 37 112 53L119 79 99 84 80 74 61 84 41 79Z" fill="'+col+'"/><path d="M51 53 37 59 29 78 40 85 57 66M109 53 123 59 131 78 120 85 103 66" fill="'+col+'"/><path d="M61 27 80 15 99 27 100 44 91 55 69 55 60 43Z" fill="'+col+'"/><path d="M63 34 80 38 97 34 94 44 80 48 66 44Z" fill="#273446"/><path d="M70 39 76 41M85 41 91 39" stroke="#f8d68e" stroke-width="3"/><path d="M79 16 84 4 91 18 80 25Z" fill="#dfb471"/><path d="M72 57 80 66 88 57" fill="none" stroke="#e1c190"/></g></svg>'}
+function paintFight(){let {res,pos}=battle,e=res.events[Math.max(0,pos-1)];for(let [id,name,f,max] of [['fa',res.player?.name||CLASSES[state.cls].n,e.a,res.amax],['fb',res.enemy.name,e.b,res.bmax]]){$(id).innerHTML='<div class="face">'+avatar(id==='fa'?(res.player?.cls||state.cls):res.enemy.cls)+'</div><h3>'+name+'</h3><div class="progress"><i style="width:'+100*f.hp/max+'%"></i></div><strong>'+f.hp+' / '+max+' LP</strong><p class="sub">Rüstung '+f.armor+' · Ausdauer '+f.sta+'</p><p class="sub">Gift '+f.poison+' · Brennen '+f.burn+' · Frost '+f.frost+' · Blind '+f.blind+' · Kraft '+f.power+'</p>'}
+$('clock').textContent=e.t.toFixed(1)+' s';}
+function advanceFight(t){let b=battle;if(!b||b.done)return;let log=$('log');while(b.pos<b.res.events.length&&b.res.events[b.pos].t<=t+1e-8){let e=b.res.events[b.pos++];if(e.fx){projectile(e.fx,e.side);tone(({attack:220,crit:130,heal:700,armor:360,ability:520,miss:160})[e.fx]||300);let actor=e.side==='a'?$('fa'):$('fb');actor.classList.remove('casting');void actor.offsetWidth;actor.classList.add('casting')}if(e.fx==='attack'||e.fx==='crit'){let target=e.side==='a'?$('fb'):$('fa');target.classList.remove('impact');void target.offsetWidth;target.classList.add('impact')}let line=document.createElement('div');line.textContent=e.t.toFixed(1)+'s  '+e.msg;log.appendChild(line)}if(b.pos)paintFight();log.scrollTop=log.scrollHeight;if(b.pos===b.res.events.length){b.done=true;clearInterval(timer);$('continue').classList.remove('hidden');$('continue').textContent=b.res.won?'Sieg · Weiter':'Niederlage · Weiter';$('pause').disabled=$('speed').disabled=$('skip').disabled=true;showStats(b.res)}}
+function projectile(fx,side){if(!['attack','crit','ability','heal'].includes(fx))return;
+ let el=document.createElement('span');el.className='projectile '+(side==='a'?'fromA':'fromB')+' fx-'+fx;el.textContent=fx==='crit'?'✹':fx==='heal'?'✚':'✦';$('arenaFight').appendChild(el);setTimeout(()=>el.remove(),400)}
+function showStats(res){let a=res.stats.a;
+ $('fightstats').innerHTML='<div class="sep"></div><h3>Kampfstatistik</h3><div class="row">'+[['Schaden',a.damage],['Heilung',a.healing],['Rüstung',a.armor],['Geblockt',a.blocked],['Kritisch',a.crits],['Fehltritte',a.misses]].map(([k,v])=>'<span class="tag">'+k+' '+v+'</span>').join('')+'</div><details><summary>Beiträge pro Item</summary>'+Object.entries(a.items).map(([k,v])=>'<p class="sub">'+k+' · Schaden '+v.damage+' · Heilung '+v.healing+' · Rüstung '+v.armor+'</p>').join('')+'</details>'}
+function finishBattle(){if(!battle||!battle.done)return;finishRound(state,battle.res.won);battle=null;mode='';$('overlay').classList.add('hidden');render();if(state.phase!=='prep'){modal('<div class="eyebrow">Durchlauf beendet</div><h2>'+(state.phase==='won'?'Arena gemeistert!':'Der Durchlauf ist vorbei')+'</h2><p>'+state.wins+' Siege · '+state.losses+' Niederlagen</p><div class="actions"><button class="primary" data-act="new">Neuer Durchlauf</button></div>','end')}else toast('Nächste Runde bereit.')}
+function buildData(){return {version:2,gameMode:'classic',pockets:state.pockets||[],discovered:[],shopLevel:1,tour:0,tournamentSeed:state.seed,cls:state.cls,items:state.items.filter(i=>i.x!=null),bw:state.bw,bh:state.bh,next:state.next,seed:state.seed,round:1,wins:0,losses:0,gold:0,phase:'prep',history:[],shop:Array(6).fill(null)}}
+async function publishBuild(){if(location.protocol==='file:'){toast('Online-Funktion benötigt den mitgelieferten Server.');return}
+ try{let r=await fetch('/api/builds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(buildData())});if(!r.ok)throw Error();toast('Build an diesen Server gesendet.')}catch{toast('Build konnte nicht gesendet werden.')}}
+async function fetchRival(){if(location.protocol==='file:'){toast('Online-Funktion benötigt den mitgelieferten Server.');return}
+ try{let r=await fetch('/api/builds',{cache:'no-store'});if(!r.ok)throw Error();let v=await r.json();if(!valid(v))throw Error();rival={cls:v.cls,pockets:v.pockets||[],items:v.items.filter(i=>i.x!=null)};render();toast('Online-Gegner bereit.')}catch{toast('Kein gültiger Gegner auf dem Server verfügbar.')}}
+function save(){if(!state||mode==='battle')return;try{localStorage.setItem('packbound-v2',JSON.stringify(state));toast('Spielstand gespeichert.')}catch{toast('Speichern im Browser nicht möglich.')}}
+function valid(s){if(!s||![1,2].includes(s.version)||!Object.hasOwn(CLASSES,s.cls)||!['prep','won','lost'].includes(s.phase))return false;
+if(s.pendingLoot&&(!Array.isArray(s.pendingLoot.items)||s.pendingLoot.items.length<1||s.pendingLoot.items.length>3||!s.pendingLoot.items.every(i=>i&&Object.hasOwn(ITEMS,i.key)&&['normal','fine','master'].includes(i.quality))))return false;
+if(!Number.isInteger(s.bw)||s.bw<4||s.bw>8||!Number.isInteger(s.bh)||s.bh<5||s.bh>8)return false;
+if(s.version===2&&(!Object.hasOwn(MODES,s.gameMode)||!Number.isInteger(s.shopLevel)||s.shopLevel<1||s.shopLevel>3||!Array.isArray(s.pockets)||s.pockets.length>5||!Array.isArray(s.discovered)||!s.discovered.every(i=>Number.isInteger(i)&&i>=0&&i<RECIPES.length)))return false;
+if(s.version===2&&!s.pockets.every(p=>p&&Object.hasOwn(POCKETS,p.kind)&&Array.isArray(p.cells)&&p.cells.length<=8&&p.cells.every(c=>Array.isArray(c)&&c.length===2&&Number.isInteger(c[0])&&Number.isInteger(c[1])&&c[0]>=0&&c[0]<s.bw&&c[1]>=0&&c[1]<s.bh)))return false;
+if(!['seed','round','wins','losses','gold','next'].every(k=>Number.isSafeInteger(s[k])&&s[k]>=0)||s.round<1||s.next<1||(s.wins>100000||s.losses>5))return false;
+if(!Array.isArray(s.history)||s.history.length>100000||!s.history.every(v=>typeof v==='boolean')||!Array.isArray(s.shop)||s.shop.length!==6||!s.shop.every(o=>o===null||(o&&Object.hasOwn(ITEMS,o.key)&&typeof o.lock==='boolean'&&(o.quality===undefined||['normal','fine','master'].includes(o.quality))&&(o.discount===undefined||[0,2].includes(o.discount)))))return false;
+if(!Array.isArray(s.items)||s.items.length>120)return false;let ids=new Set(),placed=[];for(let i of s.items){if(!i||(i.quality!==undefined&&!['normal','fine','master'].includes(i.quality))||!Object.hasOwn(ITEMS,i.key)||!Number.isSafeInteger(i.id)||i.id<1||i.id>=s.next||ids.has(i.id)||![0,1,2,3].includes(i.rot))return false;ids.add(i.id);if(i.x===null&&i.y===null)continue;if(!Number.isInteger(i.x)||!Number.isInteger(i.y)||!fits({bw:s.bw,bh:s.bh,items:placed},i.key,i.rot,i.x,i.y))return false;placed.push(i)}return true}
+function acceptSave(raw){try{let s=JSON.parse(raw);if(!valid(s))throw Error();if(s.version===1){s.version=2;s.gameMode='classic';s.pockets=[];s.discovered=[];s.shopLevel=1;s.tour=0;s.tournamentSeed=s.seed}state=s;selected=null;closeModal();render();if(s.phase!=='prep')modal('<h2>Durchlauf beendet</h2><p>'+s.wins+' Siege · '+s.losses+' Niederlagen</p><button data-act="new">Neuer Durchlauf</button>','end');toast('Spielstand geladen.')}catch{toast('Ungültiger Spielstand.')}}
+function action(a){if(a==='new'){clearInterval(timer);battle=null;mode='';choose();return}if(!state||state.phase!=='prep'||mode==='battle')return;
+let it=state.items.find(i=>i.id===selected);
+if(a==='fight'){startBattle();return}
+if(a==='craft'){craftModal();return}
+if(a==='rotate'&&it){rotateSelected(it);return}
+if(a==='stash'&&it){it.x=null;it.y=null;it.rot=rotation;selected=null;render();return}
+if(a==='sell'&&it){state.gold+=Math.max(1,Math.floor(ITEMS[it.key].c/2));state.items=state.items.filter(i=>i.id!==it.id);selected=null;render();return}
+if(a==='deselect'){selected=null;render();return}
+if(a==='expand'){pocketModal();return}
+if(a==='shopupgrade'&&state.shopLevel<3&&state.gold>=shopUpgradeCost(state)){state.gold-=shopUpgradeCost(state);state.shopLevel++;render();toast('Shop verbessert.');return}
+if(a==='reroll'&&state.gold>=1){state.gold--;rollShop(state);render()}
+}
+document.addEventListener('click',ev=>{let b=ev.target.closest('button,[data-item],[data-cell]');if(!b)return;
+if(b.dataset.loot!==undefined&&mode==='loot'){claimLocalLoot(Number(b.dataset.loot));return}
+if(b.id==='sound'){soundOn=!soundOn;b.textContent=soundOn?'Ton an':'Ton aus';tone();return}
+if(b.dataset.pocket&&mode==='pocket'){if(expand(state,b.dataset.pocket)){closeModal();render();toast('Tasche hinzugefügt.')}return}
+if(b.dataset.pair&&['pair','craft'].includes(mode)){let [idx,raw]=b.dataset.pair.split(':');if(craftPair(state,+idx,raw.split(',').map(Number))){closeModal();render();toast('Neues Item hergestellt.');tone(660)}return}
+if(b.id==='help'){if(mode!=='battle')help();return}
+if(b.id==='reset'){if(mode!=='battle')choose();return}
+if(b.id==='save'){save();return}
+if(b.id==='load'){if(mode==='battle')return;try{let v=localStorage.getItem('packbound-v2')||localStorage.getItem('packbound-v1');if(v)acceptSave(v);else toast('Kein gespeicherter Spielstand.')}catch{toast('Browser-Speicher nicht verfügbar.')}return}
+if(b.id==='export'){if(!state||mode==='battle')return;let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='packbound-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
+if(b.id==='import'){if(mode!=='battle')$('file').click();return}
+if(b.id==='publish'){if(!state||mode==='battle')return;publishBuild();return}
+if(b.id==='fetchrival'){if(mode==='battle')return;fetchRival();return}
+if(b.id==='sharebuild'){if(!state||mode==='battle')return;let data={version:2,gameMode:'classic',pockets:state.pockets||[],discovered:[],shopLevel:1,tour:0,tournamentSeed:state.seed,cls:state.cls,items:state.items.filter(i=>i.x!=null),bw:state.bw,bh:state.bh,next:state.next,seed:state.seed,round:1,wins:0,losses:0,gold:0,phase:'prep',history:[],shop:Array(6).fill(null)};let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='packbound-build.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
+if(b.id==='rivalimport'){if(mode!=='battle')$('rivalfile').click();return}
+if(b.id==='rivalclear'){rival=null;render();return}
+if(b.id==='pause'&&battle){battle.paused=!battle.paused;b.textContent=battle.paused?'Fortsetzen':'Pause';return}
+if(b.id==='speed'&&battle){battle.rate=battle.rate===1?2:battle.rate===2?4:1;b.textContent='Tempo '+battle.rate+'×';return}
+if(b.id==='skip'&&battle){advanceFight(Infinity);return}
+if(b.id==='continue'){finishBattle();return}
+if(b.hasAttribute('data-close')){closeModal();return}
+if(b.dataset.class&&Object.hasOwn(CLASSES,b.dataset.class)){state=newRun(b.dataset.class,Date.now()>>>0,$('gamemode').value||'classic');rival=null;selected=null;closeModal();render();return}
+if(b.dataset.act==='new'){action('new');return}
+if(!state||mode||state.phase!=='prep'){if(b.dataset.craft!==undefined&&mode==='craft'){let r=RECIPES[+b.dataset.craft];if(r&&craft(state,r)){render();craftModal();toast('Item hergestellt.')}}return}
+if(b.dataset.item!==undefined){selectItem(+b.dataset.item);return}
+if(b.dataset.select!==undefined){selectItem(+b.dataset.select);return}
+if(b.dataset.cell!==undefined&&selected!==null){let [x,y]=b.dataset.cell.split(',').map(Number);place(x,y);return}
+if(b.dataset.buy!==undefined){if(buy(state,+b.dataset.buy)){render();toast('Item gekauft.');tone(550)}return}
+if(b.dataset.lock!==undefined){let o=state.shop[+b.dataset.lock];if(o){o.lock=!o.lock;render()}return}
+if(b.dataset.act)action(b.dataset.act)
+});
+$('file').addEventListener('change',async ev=>{let f=ev.target.files[0];if(f&&f.size<1000000)acceptSave(await f.text());else if(f)toast('Datei zu groß.');ev.target.value=''});
+$('rivalfile').addEventListener('change',async ev=>{let f=ev.target.files[0];try{if(!f||f.size>100000||mode==='battle')throw Error();let v=JSON.parse(await f.text());if(!valid(v))throw Error();rival={cls:v.cls,pockets:v.pockets||[],items:v.items.filter(i=>i.x!=null).map(i=>({id:i.id,key:i.key,x:i.x,y:i.y,rot:i.rot,quality:i.quality}))};render();toast('Gegner für den nächsten Kampf geladen.')}catch{toast('Ungültiger Gegner-Build.')}ev.target.value=''});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(mode)closeModal();else if(selected!==null){selected=null;render()}return}if(mode||!state||state.phase!=='prep'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(ev.key.toLowerCase()==='r'&&selected!==null){ev.preventDefault();action('rotate')}if((ev.key==='Enter'||ev.key===' ')&&document.activeElement.dataset.item){ev.preventDefault();selectItem(+document.activeElement.dataset.item)}});
+document.addEventListener('dragstart',ev=>{let el=ev.target.closest('[data-item]');if(!el||mode){ev.preventDefault();return}selected=+el.dataset.item;rotation=state.items.find(i=>i.id===selected).rot;ev.dataTransfer.setData('text/plain',String(selected));ev.dataTransfer.effectAllowed='move';el.classList.add('held')});
+function boardPoint(ev){let board=$('board'),r=board.getBoundingClientRect(),cell=(r.width-4)/8;return [Math.floor((ev.clientX-r.left-2)/cell),Math.floor((ev.clientY-r.top-2)/cell)]}
+document.addEventListener('dragover',ev=>{if(mode||selected===null||!ev.target.closest('#board'))return;ev.preventDefault();let [x,y]=boardPoint(ev),it=state.items.find(i=>i.id===selected);document.querySelectorAll('.cell.good,.cell.bad').forEach(e=>e.classList.remove('good','bad'));if(!it)return;let [w,h]=dims(it.key,rotation),ok=fits(state,it.key,rotation,x,y,it.id);document.querySelectorAll('.cell').forEach(e=>{let [cx,cy]=e.dataset.cell.split(',').map(Number);if(cx>=x&&cx<x+w&&cy>=y&&cy<y+h)e.classList.add(ok?'good':'bad')})});
+document.addEventListener('drop',ev=>{if(!mode&&selected!==null&&ev.target.closest('#board')){ev.preventDefault();place(...boardPoint(ev))}});
+document.addEventListener('dragend',()=>{document.querySelectorAll('.held,.cell.good,.cell.bad').forEach(e=>e.classList.remove('held','good','bad'))});
+choose();
+
+</script><script>
+'use strict';
+// Packbound v0.3: account, authoritative server actions and bounded matchmaking.
+(() => {
+ let account=null,csrfToken='',remote=false,revision=0,busy=false,pending=null,replayOnly=false;
+ let waitingId=null,pollTimer=null,pollDeadline=0,installed=false,homeVisible=true;
+ const originalRender=render,localPlace=place,localStart=startBattle,localFinish=finishBattle,localRound=finishRound;
+ finishRound=function(s,won){localRound(s,won);s.history=s.history.slice(-100)};
+ const offlineProfile=()=>{try{return JSON.parse(localStorage.getItem('pb3-offline-profile')||'null')||{xp:0,marks:0,unlocked:[],theme:''}}catch{return {xp:0,marks:0,unlocked:[],theme:''}}};
+ function saveOfflineProfile(p){try{localStorage.setItem('pb3-offline-profile',JSON.stringify(p))}catch{}}
+ function offlineProfileMenu(){let p=offlineProfile();modal('<div class="eyebrow">Lokaler Fortschritt</div><h2>Offline-Profil</h2><p>XP '+Number(p.xp||0)+' · Kampagnenmarken '+Number(p.marks||0)+'</p><p class="sub">Dieser Fortschritt bleibt auf diesem Gerät und zählt nicht für die Online-Wertung.</p><div class="actions"><button data-offcos="forest">Wald · 20 Marken</button><button data-offcos="ember">Glut · 20 Marken</button><button data-offcos="violet">Nacht · 35 Marken</button><button data-offcos="default">Standard</button></div><button data-close>Schließen</button>','offline-profile')}
+ function offlineEnemy(s,level){
+   if(level==='adaptive'){let h=s.history.slice(-5),rate=h.length?h.filter(Boolean).length/h.length:.5;level=rate>=.8?'expert':rate<=.2?'beginner':'normal'}
+   const rnd=rng((s.seed^Math.imul(s.round,19273))>>>0),classes=Object.keys(CLASSES),cls=classes[Math.floor(rnd()*classes.length)];
+   const e=newRun(cls,Math.floor(rnd()*4294967295),'classic'),levels={beginner:0,normal:1,veteran:2,expert:3,master:4},n=levels[level]??1;
+   for(let r=0;r<=Math.min(12,s.round-1);r++){
+     if(r)e.gold+=4+Math.floor((r+1)/3)+(n?2:0);
+     if(r>1&&e.gold>=expansionCost(e)+6)expand(e,'speed');
+     rollShop(e);
+     for(let j=0;j<1+Math.floor(n/2);j++){
+       let choices=e.shop.map((o,i)=>({o,i,score:o&&offerCost(o)<=e.gold?rnd()*Math.max(.5,5-n)+(ITEMS[o.key].t==='weapon'?n:0)-offerCost(o)*.15:-Infinity})).sort((a,b)=>b.score-a.score);
+       if(choices[0].score===-Infinity)break;buy(e,choices[0].i);
+     }
+     if(n>=2)for(let m of adjacentRecipes(e).slice(0,n-1))craftPair(e,m.index,m.ids);
+   }
+   e.name=['Aschenwache','Nebeljäger','Runenritter','Glutwächter'][Math.floor(rnd()*4)];e.hp=CLASSES[cls].hp;
+   if(s.gameMode==='boss'&&s.round%3===0){e.name='Boss · '+e.name;e.hp=Math.round(e.hp*1.35);e.bossPower=1.3}
+   return e;
+ }
+ function localDifficulty(){
+   modal('<div class="eyebrow">Offline-Kampagne</div><h2>Schwierigkeit</h2><div class="menuGrid">'+
+    [['beginner','Anfänger'],['normal','Normal'],['veteran','Veteran'],['expert','Experte'],['master','Meister'],['adaptive','Adaptiv']].map(([k,n])=>'<button data-local-diff="'+k+'">'+n+'</button>').join('')+
+    '</div><button data-close>Zurück</button>','difficulty');
+ }
+ function startLocalDifficulty(level){let old=opponent;opponent=()=>offlineEnemy(state,level);try{localStart()}finally{opponent=old}}
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ async function request(url,body){
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+   try {
+     const opts={credentials:'same-origin',cache:'no-store',signal:controller.signal};
+     if(body!==undefined){opts.method='POST';opts.headers={'Content-Type':'application/json','X-CSRF-Token':csrfToken};opts.body=JSON.stringify(body)}
+     const r=await fetch(url,opts);let data;
+     try{data=await r.json()}catch{throw Error('Serverantwort nicht lesbar.')}
+     if(!r.ok)throw Error(data.error||'Server nicht verfügbar.');
+     return data;
+   }finally{clearTimeout(timeout)}
+ }
+ const api=(action,data={})=>request('api.php',{action,...data});
+ function error(e){toast(e.name==='AbortError'?'Zeitüberschreitung. Bitte Status prüfen.':e.message||'Verbindung fehlgeschlagen.')}
+ function showHome(){
+   clearTimeout(pollTimer);waitingId=null;homeVisible=true;remote=false;pending=null;replayOnly=false;
+   state=null;selected=null;mode='';for(const id of ['save','load','export','import'])$(id).hidden=true;document.body.classList.add('homeView');$('main').innerHTML='';$('stats').innerHTML='';
+   modal('<div class="eyebrow">Dungeon Arena</div><h2>Packbound v0.3</h2><p>Kampagne spielen, Builds teilen und gegen andere antreten.</p><div class="menuGrid">'+
+    (account?'<button data-pb="online"><strong>Online spielen</strong><small>Account '+esc(account.username)+'</small></button>'+
+      '<button data-pb="profile"><strong>Mein Profil</strong><small>Fortschritt und Designs</small></button>'+
+      '<button data-pb="history"><strong>Battle-Verlauf</strong><small>Ergebnisse und Replays</small></button>'+
+      '<button data-pb="leaderboard"><strong>Rangliste</strong><small>Gewertete Spieler</small></button>'+
+      (account.role==='admin'?'<button data-pb="admin"><strong>Administration</strong><small>Accounts verwalten</small></button>':'')+
+      '<button data-pb="logout"><strong>Abmelden</strong></button>':
+      (installed?'<button class="primary" data-pb="login"><strong>Anmelden</strong><small>Für Online-Battles</small></button>':
+      (location.protocol==='file:'?'<div class="notice">Offline-Modus</div>':'<div class="notice">Online-Dienst nicht erreichbar oder noch nicht installiert. <a href="install.php">Installation öffnen</a></div>')))+
+    '<button data-pb="offline"><strong>Offline-Kampagne</strong><small>Ohne Account und ohne Gegner warten</small></button></div>','home');
+ }
+ async function boot(){
+   if(location.protocol==='file:'){showHome();return}
+   try{let r=await request('auth.php');installed=r.installed;csrfToken=r.csrf;account=r.user;$('invites').hidden=!account}
+   catch{installed=false}
+   showHome();
+ }
+ function enterOffline(){
+   remote=false;homeVisible=false;state=null;selected=null;mode='';for(const id of ['save','load','export','import'])$(id).hidden=false;document.body.classList.remove('homeView');
+   let saved=null;try{saved=JSON.parse(localStorage.getItem('pb3-offline')||'null')}catch{}
+   if(saved&&valid(saved)&&saved.phase==='prep'){
+     modal('<div class="eyebrow">Offline</div><h2>Kampagne fortsetzen?</h2><div class="actions"><button class="primary" data-pb="offline-resume">Fortsetzen</button><button data-pb="offline-new">Neuer Durchlauf</button></div>','offline-choice');
+   }else choose();
+ }
+ function applyRun(r){if(r){state=r.state;revision=r.revision;selected=null}}
+ render=function(){
+   originalRender();
+   for(const id of ['save','load','export','import'])$(id).hidden=remote;
+   if(remote){
+     const old=$('sharebuild')?.parentElement;
+     if(old){old.innerHTML='<button data-pb="publish">Build veröffentlichen</button><button data-pb="inbox">Einladungen</button><button data-pb="history">Battle-Verlauf</button>';}
+   }
+   if(!remote&&!homeVisible&&state){try{localStorage.setItem('pb3-offline',JSON.stringify(state))}catch{}}
+   document.body.dataset.theme=remote?(account?.cosmetics?.selected||''):(offlineProfile().theme||'');
+   if(!remote){const old=$('sharebuild')?.parentElement;if(old)old.innerHTML='<button data-pb="offline-profile">Offline-Fortschritt</button>'}
+ };
+ async function enterOnline(){
+   if(!account)return;let r=await api('status');account=r.user;remote=true;homeVisible=false;
+   document.body.classList.remove('homeView');applyRun(r.run);$('overlay').classList.add('hidden');mode='';
+   if(state?.pendingLoot){render();showLoot();return}
+   if(state&&state.phase==='prep')render();else if(state){render();modal('<h2>Durchlauf beendet</h2><button data-pb="new-online">Neuer Durchlauf</button>','ended')}else choose();
+   if(r.active)waitModal(Number(r.active.id),Math.max(1,Number(r.active.expires_at)-Math.floor(Date.now()/1000)));
+   else if(r.inbox?.length)showInbox(r.inbox);
+ }
+ function loginForm(){
+   modal('<div class="eyebrow">Account</div><h2>Anmelden</h2><form class="form" id="loginForm">'+
+     '<label>Benutzername<input name="username" autocomplete="username" required maxlength="32"></label>'+
+     '<label>Passwort<input name="password" type="password" autocomplete="current-password" required></label>'+
+     '<button class="primary">Anmelden</button></form><button data-pb="home">Zurück</button>','login');
+ }
+ async function remoteAction(op,data={},after=null){
+   if(busy)return;busy=true;
+   try{let r=await api('action',{op,data,revision});applyRun(r.run);render();if(after)after()}
+   catch(e){error(e);try{let r=await api('status');applyRun(r.run);render()}catch{}}
+   finally{busy=false}
+ }
+ place=function(x,y){
+   if(!remote)return localPlace(x,y);
+   if(selected===null)return false;
+   let id=selected;remoteAction('move',{id,x,y,rot:rotation},()=>offerNearbyCraft(id));return true;
+ };
+ const localCommitRotation=commitRotation;
+ commitRotation=function(it,rot,pos){
+   if(!remote)return localCommitRotation(it,rot,pos);
+   let id=it.id;
+   remoteAction('rotate',{id,rot,x:pos.x,y:pos.y},()=>{
+     selected=id;rotation=rot;render();
+   });
+ };
+ function battleMenu(){
+   if(!remote)return localStart();
+   modal('<div class="eyebrow">Arena</div><h2>Battle auswählen</h2><div class="menuGrid">'+
+    '<button data-pb="ai-menu"><strong>Kampagne</strong><small>Gegen Computergegner</small></button>'+
+    '<button data-battle="arena"><strong>Arena</strong><small>Gespeicherter Spieler-Build</small></button>'+
+    '<button data-battle="ranked"><strong>Ranglisten-Arena</strong><small>Mit MMR-Wertung</small></button>'+
+    '<button data-pb="random"><strong>Random Live</strong><small>Maximal 60 Sekunden Suche</small></button>'+
+    '<button data-pb="challenge"><strong>Spieler herausfordern</strong><small>Benutzername eingeben</small></button>'+
+    '<button data-pb="inbox"><strong>Einladungen</strong></button>'+
+    '<button data-pb="publish"><strong>Build veröffentlichen</strong><small>Für asynchrone Gegner</small></button></div>'+
+    '<p class="sub">Bei PvP können deine ausgerüsteten Items im Gegnerpool gespeichert werden.</p><button data-close>Zurück</button>','battle-menu');
+ }
+ startBattle=function(){if(remote)battleMenu();else localDifficulty()};
+ function playRemote(view,onlyReplay=false){
+   pending=onlyReplay?null:view.run;replayOnly=onlyReplay;let res=view.result;
+   selected=null;battle={res,pos:0,clock:0,rate:1,paused:false,done:false};
+   modal('<div class="arenaTheme theme'+((state?.round||1)%3)+'"><div class="eyebrow">Battle · '+esc(view.kind)+'</div><h2>Kampfprotokoll</h2>'+
+    '<div class="fight" id="arenaFight"><div class="fighter" id="fa"></div><div class="fighter enemy" id="fb"></div></div>'+
+    '<div class="row"><button id="pause">Pause</button><button id="speed">Tempo 1×</button><button id="skip">Vorspulen</button><span class="sub" id="clock"></span></div>'+
+    '<div class="log" id="log" style="margin-top:10px"></div></div><div id="fightstats"></div>'+
+    '<div class="actions"><button id="continue" class="primary hidden">Weiter</button></div>','battle');
+   paintFight();timer=setInterval(()=>{if(!battle||battle.paused||battle.done)return;battle.clock+=.1*battle.rate;advanceFight(battle.clock)},100);
+ }
+ finishBattle=function(){
+   if(replayOnly){battle=null;replayOnly=false;mode='';$('overlay').classList.add('hidden');if(homeVisible)showHome();else render();return}
+   if(!remote){
+     if(battle?.done){
+       let p=offlineProfile();p.xp+=battle.res.won?30:15;p.marks+=battle.res.won?3:1;saveOfflineProfile(p);
+       let loot=rollLocalLoot(battle.res.won,battle.enemy,!!battle.enemy?.bossPower||!!battle.enemy?.boss);
+       if(loot)state.pendingLoot=loot;
+     }
+     localFinish();if(state?.pendingLoot)showLoot();return;
+   }
+   if(!battle?.done)return;
+   battle=null;mode='';$('overlay').classList.add('hidden');
+   if(replayOnly){replayOnly=false;render();return}
+   applyRun(pending);pending=null;render();
+   if(state?.pendingLoot){showLoot();return}
+   if(state?.phase!=='prep')modal('<div class="eyebrow">Durchlauf beendet</div><h2>'+(state.phase==='won'?'Arena gemeistert!':'Durchlauf beendet')+'</h2><p>'+state.wins+' Siege · '+state.losses+' Niederlagen</p><button data-act="new">Neuer Durchlauf</button>','end');
+ };
+ async function startRemoteBattle(kind,difficulty='normal'){
+   if(busy)return;busy=true;
+   try{let r=await api(kind,{revision,difficulty});playRemote(r.battle)}
+   catch(e){error(e)}finally{busy=false}
+ }
+ async function join(kind,target=''){
+   if(busy)return;busy=true;
+   try{let r=await api('join',{kind,target,revision});if(r.status==='matched')playRemote(r.battle);
+     else waitModal(Number(r.requestId),Number(r.expiresIn))}
+   catch(e){error(e)}finally{busy=false}
+ }
+ function waitModal(id,seconds){
+   clearTimeout(pollTimer);waitingId=id;pollDeadline=Date.now()+seconds*1000;
+   modal('<div class="eyebrow">Matchmaking</div><h2>Gegner wird gesucht …</h2><p class="sub" id="waitclock"></p>'+
+      '<div class="actions"><button data-pb="cancel">Suche abbrechen</button><button data-pb="cancel-campaign">Abbrechen und Kampagne</button></div>','waiting');
+   poll(id);
+ }
+ async function poll(id){
+   if(waitingId!==id||mode!=='waiting')return;
+   const left=Math.max(0,Math.ceil((pollDeadline-Date.now())/1000));
+   if($('waitclock'))$('waitclock').textContent='Noch '+left+' Sekunden';
+   try{
+     let r=await api('request-status',{id});if(waitingId!==id)return;
+     if(r.status==='matched'){waitingId=null;playRemote(r.battle);return}
+     if(r.status!=='waiting'){waitingId=null;mode='';closeModal();let v=await api('status');applyRun(v.run);render();toast('Suche beendet · '+r.status);return}
+     if(left===0){await cancelWait(false);return}
+     pollTimer=setTimeout(()=>poll(id),2000);
+   }catch(e){
+     if(waitingId!==id)return;
+     if(Date.now()>pollDeadline+15000){waitingId=null;mode='';closeModal();toast('Suche beendet. Status und Verlauf prüfen.');return}
+     pollTimer=setTimeout(()=>poll(id),4000);
+   }
+ }
+ async function cancelWait(campaign){
+   let id=waitingId;if(!id)return;
+   clearTimeout(pollTimer);
+   try{let r=await api('request-status',{id,cancel:true});waitingId=null;
+     if(r.status==='matched'){playRemote(r.battle);return}
+     mode='';closeModal();let v=await api('status');applyRun(v.run);render();
+     if(campaign)startRemoteBattle('ai');else toast('Suche abgebrochen.');
+   }catch(e){error(e);pollTimer=setTimeout(()=>poll(id),2000)}
+ }
+ function showInbox(rows){
+   modal('<div class="eyebrow">Duell</div><h2>Einladungen</h2>'+
+    (rows.length?rows.map(r=>'<div class="adminrow"><strong>'+esc(r.username)+'</strong><button data-accept="'+Number(r.id)+'">Annehmen</button><button data-decline="'+Number(r.id)+'">Ablehnen</button></div>').join(''):'<p>Keine offenen Einladungen.</p>')+
+    '<div class="actions"><button data-close>Schließen</button></div>','inbox');
+ }
+ async function inbox(){let r=await api('status');showInbox(r.inbox||[])}
+ function profile(){
+   if(!account)return;
+   modal('<div class="eyebrow">Account</div><h2>'+esc(account.username)+'</h2>'+
+    '<p>XP '+account.xp+' · Level '+(1+Math.floor(account.xp/100))+' · MMR '+account.rating+'</p>'+
+    '<p>Kampagnenmarken '+account.campaignMarks+' · Arenatokens '+account.arenaTokens+'</p>'+
+    '<div class="sep"></div><h3>Farbstimmungen</h3><div class="actions">'+
+    [['forest','Wald · 20 Marken'],['ember','Glut · 20 Tokens'],['violet','Nacht · 35 Tokens']].map(([k,n])=>'<button data-cosmetic="'+k+'">'+n+'</button>').join('')+
+    '</div><div class="actions"><button data-pb="home">Hauptmenü</button></div>','profile');
+ }
+ async function history(){
+   let r=await api('history');
+   modal('<div class="eyebrow">Account</div><h2>Battle-Verlauf</h2>'+
+    (r.history.length?r.history.map(b=>{
+      let own=Number(b.user_a)===account.id,out=Number(b.outcome_a);
+      let label=out===2?'Unentschieden':(own?out===1:out===0)?'Sieg':'Niederlage';
+      return '<div class="adminrow"><span>'+esc(b.created_at)+' · '+esc(b.kind)+' · '+label+'</span><button data-replay="'+Number(b.id)+'">Replay</button></div>'
+    }).join(''):'<p>Noch keine Kämpfe.</p>')+'<button data-pb="home">Hauptmenü</button>','history');
+ }
+ async function admin(){
+   let r=await api('admin-users');
+   modal('<div class="eyebrow">Administration</div><h2>Accounts</h2>'+
+    '<form class="form" id="createForm"><label>Benutzername<input name="username" required minlength="3" maxlength="32" autocomplete="off"></label>'+
+    '<label>Initialpasswort<input name="password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><button class="primary">Spieler anlegen</button></form>'+
+    r.users.map(u=>'<div class="adminrow"><strong>'+esc(u.username)+'</strong><span class="tag">'+esc(u.role)+' · '+(Number(u.enabled)?'aktiv':'gesperrt')+'</span>'+
+     (u.role==='admin'?'':'<button data-pass="'+Number(u.id)+'">Passwort</button><button data-admin="admin-toggle" data-id="'+Number(u.id)+'">Sperren / aktivieren</button>'+
+       '<button data-admin="admin-reset" data-id="'+Number(u.id)+'">Fortschritt löschen</button><button class="danger" data-admin="admin-delete" data-id="'+Number(u.id)+'">Account löschen</button>')+'</div>').join('')+
+    '<div class="actions"><button data-pb="clean">Alte Replays und Builds bereinigen</button><button data-pb="home">Hauptmenü</button></div>','admin');
+ }
+ async function leaderboard(){
+   let r=await api('leaderboard');
+   modal('<div class="eyebrow">Arena</div><h2>Rangliste</h2>'+
+    (r.players.length?r.players.map((u,i)=>'<div class="adminrow"><strong>'+Number(i+1)+'. '+esc(u.username)+'</strong><span class="tag">MMR '+Number(u.rating)+' · '+Number(u.ranked_games)+' Kämpfe</span></div>').join(''):'<p>Noch keine gewerteten Kämpfe.</p>')+
+    '<button data-pb="home">Hauptmenü</button>','leaderboard');
+ }
+ function passwordForm(id){
+   modal('<h2>Passwort zurücksetzen</h2><form class="form" id="passForm" data-id="'+id+'"><label>Neues Passwort<input name="password" type="password" minlength="12" maxlength="72" required autocomplete="new-password"></label>'+
+      '<button class="primary">Passwort setzen</button></form><button data-pb="admin">Zurück</button>','password');
+ }
+ async function newOnline(cls){
+   let m=$('gamemode')?.value||'classic';
+   if(state&&!confirm('Vorhandenen Online-Durchlauf ersetzen?'))return;
+   let r=await api('new',{cls,mode:m,replace:!!state});applyRun(r.run);closeModal();render();
+ }
+ // Capture only server-owned mutations. Selection and rotation remain local UI actions.
+ document.addEventListener('click',ev=>{
+   const b=ev.target.closest('button,[data-item],[data-cell]');if(!b)return;
+   const stop=()=>{ev.preventDefault();ev.stopImmediatePropagation()};
+   const run=fn=>{stop();Promise.resolve().then(fn).catch(error)};
+   if(b.id==='portal'){run(()=>{if(mode==='battle'||mode==='waiting'){toast('Battle oder Suche zuerst beenden.');return}showHome()});return}
+   if(b.dataset.localDiff){run(()=>startLocalDifficulty(b.dataset.localDiff));return}
+   if(b.dataset.offcos){run(()=>{
+     let p=offlineProfile(),key=b.dataset.offcos,cost=key==='forest'?20:key==='ember'?20:35;
+     if(key==='default')p.theme='';
+     else {if(!['forest','ember','violet'].includes(key))return;
+       if(!p.unlocked.includes(key)){if(p.marks<cost)throw Error('Zu wenig Marken.');p.marks-=cost;p.unlocked.push(key)}p.theme=key}
+     saveOfflineProfile(p);render();offlineProfileMenu();
+   });return}
+   if(b.dataset.pb){
+     const p=b.dataset.pb;run(async()=>{
+       switch(p){
+       case 'home':showHome();break;
+       case 'login':loginForm();break;
+       case 'logout':{let r=await request('auth.php',{action:'logout'});csrfToken=r.csrf;account=null;$('invites').hidden=true;showHome();break}
+       case 'offline':enterOffline();break;
+       case 'offline-profile':offlineProfileMenu();break;
+       case 'offline-new':choose();break;
+       case 'offline-resume':{let s=JSON.parse(localStorage.getItem('pb3-offline'));if(!valid(s))throw Error('Spielstand ungültig.');state=s;closeModal();render();if(state.pendingLoot)showLoot();break}
+       case 'online':await enterOnline();break;
+       case 'new-online':choose();break;
+       case 'invites':if(!remote)await enterOnline();await inbox();break;
+       case 'profile':{let r=await api('status');account=r.user;profile();break}
+       case 'history':await history();break;
+       case 'leaderboard':await leaderboard();break;
+       case 'clean':if(confirm('Replays älter als 30 Tage und Builds älter als 90 Tage endgültig löschen?')){await api('admin-clean');await admin();toast('Bereinigung abgeschlossen.')}break;
+       case 'admin':await admin();break;
+       case 'ai-menu':modal('<div class="eyebrow">Kampagne</div><h2>Schwierigkeit</h2><div class="menuGrid">'+
+         [['beginner','Anfänger'],['normal','Normal'],['veteran','Veteran'],['expert','Experte'],['master','Meister'],['adaptive','Adaptiv']].map(([k,n])=>'<button data-battle="ai" data-difficulty="'+k+'">'+n+'</button>').join('')+'</div><button data-close>Zurück</button>','difficulty');break;
+       case 'random':await join('random');break;
+       case 'challenge':modal('<h2>Spieler herausfordern</h2><form class="form" id="challengeForm"><label>Benutzername<input name="target" required pattern="[A-Za-z0-9_]{3,32}" maxlength="32"></label><button class="primary">Einladung senden</button></form><button data-close>Zurück</button>','challenge');break;
+       case 'cancel':await cancelWait(false);break;
+       case 'cancel-campaign':await cancelWait(true);break;
+       case 'inbox':await inbox();break;
+       case 'publish':if(confirm('Diesen Build für andere Spieler im Gegnerpool veröffentlichen?')){await api('publish',{revision});toast('Build veröffentlicht.')}break;
+       }
+     });return;
+   }
+   if(b.dataset.battle){run(()=>startRemoteBattle(b.dataset.battle,b.dataset.difficulty||'normal'));return}
+   if(b.dataset.accept||b.dataset.decline){run(async()=>{
+     let id=Number(b.dataset.accept||b.dataset.decline);
+     let r=await api('challenge-response',{id,accept:!!b.dataset.accept});
+     if(r.status==='matched')playRemote(r.battle);else{toast('Einladung abgelehnt.');await inbox()}
+   });return}
+   if(b.dataset.replay){run(async()=>{let r=await api('battle',{id:Number(b.dataset.replay)});playRemote(r.battle,true)});return}
+   if(b.dataset.admin){run(async()=>{
+      if(['admin-reset','admin-delete'].includes(b.dataset.admin)&&!confirm('Diese Änderung kann nicht rückgängig gemacht werden. Fortfahren?'))return;
+      await api(b.dataset.admin,{id:Number(b.dataset.id)});await admin();
+   });return}
+   if(b.dataset.pass){run(()=>passwordForm(Number(b.dataset.pass)));return}
+   if(b.dataset.cosmetic){run(async()=>{await api('cosmetic',{key:b.dataset.cosmetic});let r=await api('status');account=r.user;profile();toast('Design ausgewählt.');});return}
+   if(!remote){if(['publish','fetchrival'].includes(b.id)){run(()=>toast('Für Online-Battles bitte anmelden.'));}return;}
+   if(b.dataset.loot!==undefined&&mode==='loot'){
+     run(()=>remoteAction('loot',{choice:Number(b.dataset.loot)},()=>afterLoot()));return
+   }
+   if(b.id==='save'){run(()=>toast('Online-Spielstand wird automatisch gespeichert.'));return}
+   if(b.id==='load'){run(()=>enterOnline());return}
+   if(['export','import','sharebuild','rivalimport','fetchrival','publish'].includes(b.id)){
+     run(()=>toast('Online-Spielstände werden serverseitig verwaltet. Nutze das Battle-Menü.'));return
+   }
+   if(b.dataset.class){run(()=>newOnline(b.dataset.class));return}
+   if(b.dataset.pocket){run(()=>remoteAction('expand',{kind:b.dataset.pocket},()=>closeModal()));return}
+   if(b.dataset.pair){run(()=>{let [index,ids]=b.dataset.pair.split(':');return remoteAction('craft',{index:Number(index),ids:ids.split(',').map(Number)},()=>closeModal())});return}
+   if(b.dataset.buy!==undefined){run(()=>remoteAction('buy',{slot:Number(b.dataset.buy)}));return}
+   if(b.dataset.lock!==undefined){run(()=>remoteAction('lock',{slot:Number(b.dataset.lock)}));return}
+   const op=b.dataset.act;
+   if(['stash','sell'].includes(op)){run(()=>remoteAction(op,{id:selected}));return}
+   if(['reroll','shopupgrade'].includes(op)){run(()=>remoteAction(op));return}
+ },true);
+ document.addEventListener('submit',ev=>{
+   const f=ev.target;if(!['loginForm','challengeForm','createForm','passForm'].includes(f.id))return;
+   ev.preventDefault();if(busy)return;busy=true;
+   (async()=>{
+     const d=Object.fromEntries(new FormData(f));
+     if(f.id==='loginForm'){let r=await request('auth.php',{action:'login',...d});csrfToken=r.csrf;account=r.user;installed=true;$('invites').hidden=false;showHome()}
+     if(f.id==='challengeForm'){busy=false;await join('challenge',d.target);}
+     if(f.id==='createForm'){await api('admin-create',d);await admin();toast('Account erstellt.')}
+     if(f.id==='passForm'){await api('admin-password',{id:Number(f.dataset.id),password:d.password});await admin();toast('Passwort gesetzt.')}
+   })().catch(error).finally(()=>{busy=false});
+ });
+ document.addEventListener('keydown',ev=>{
+   if(ev.key==='Escape'&&['home','login','waiting','offline-choice'].includes(mode)){ev.preventDefault();ev.stopImmediatePropagation()}
+ },true);
+ // All data APIs bypass the offline cache.
+ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+ let inboxCount=0;
+ async function checkInbox(){
+   if(account&&!busy&&mode!=='battle'&&mode!=='waiting'&&!document.hidden){
+     try{let r=await api('status');let n=r.inbox?.length||0;
+       $('invites').textContent=n?'Einladungen ('+n+')':'Einladungen';
+       if(n>inboxCount)toast('Neue Battle-Einladung.');inboxCount=n;
+     }catch{}
+   }
+   setTimeout(checkInbox,8000);
+ }
+ boot();setTimeout(checkInbox,8000);
+})();
+
+</script>
+</body></html>
