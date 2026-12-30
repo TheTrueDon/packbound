@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Packbound v0.3 · Dungeon Arena</title><style>
+<title>Packbound v0.4 · Dungeon Arena</title><style>
 :root{color-scheme:dark;--bg:#141923;--panel:#202735;--edge:#354154;--muted:#a6b4c7;--text:#f2eee4;--gold:#e5b967;--mint:#78d5ba;--red:#ee8381;--cell:clamp(31px,4.2vw,58px)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 42% 0%,#30354a 0,transparent 58%),var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;min-height:100vh}header{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:16px 3%;background:#191f2a;border-bottom:1px solid var(--edge)}.brand{display:flex;gap:12px;align-items:center}.crest{color:var(--gold);font-size:30px;border:1px solid #876d43;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;background:#302b29}h1,h2,h3,p{margin:0}h1{font:700 29px Georgia,serif;letter-spacing:1px;color:#ffe0a2}.brand small{font-size:10px;letter-spacing:3px;color:var(--muted)}.topstats,.tools,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.topstats{flex:1}.pill{background:#242d3b;border:1px solid var(--edge);padding:6px 12px;border-radius:20px;white-space:nowrap}.pill b{color:var(--gold)}button,select{font:inherit;color:var(--text);background:#303a4b;border:1px solid #46546b;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover:not(:disabled){background:#40506a;border-color:var(--gold)}button:disabled{opacity:.42;cursor:not-allowed}button.primary{background:#e5b967;color:#211b14;font-weight:750;border-color:#ffe0a2}button.danger{color:var(--red)}button.active{border-color:var(--mint);color:var(--mint)}main{max-width:1450px;margin:auto;padding:20px 2.5% 32px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#252e3d,#1d2431);border:1px solid var(--edge);border-radius:16px;padding:16px;box-shadow:0 6px 18px #090c142b}.stack{display:grid;gap:14px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}h2{font:700 24px Georgia,serif;margin:3px 0 9px}h3{font-size:16px}.sub{color:var(--muted);font-size:13px}.boardwrap{overflow:auto;padding:5px 0}.board{position:relative;display:grid;grid-template-columns:repeat(8,var(--cell));grid-template-rows:repeat(8,var(--cell));width:max-content;border:2px solid #516078;border-radius:10px;overflow:hidden;background:#171d29;touch-action:manipulation}.cell{border:1px solid #354354;background:linear-gradient(145deg,#293546,#222b39)}.cell:nth-child(odd){background:#273242}.cell.locked{background:repeating-linear-gradient(135deg,#181e29,#181e29 6px,#202735 6px,#202735 8px);border-color:#252e3b}.cell.good{background:#286556}.cell.bad{background:#673638}.item{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:2px solid var(--rarity,#8596ad);border-radius:8px;background:linear-gradient(145deg,#3b4759,#273140);box-shadow:inset 0 0 12px #1116,0 2px 6px #0006;cursor:grab;overflow:hidden;user-select:none;padding:2px;color:var(--text)}.item svg,.icon svg{width:var(--icon,34px);height:var(--icon,34px);filter:drop-shadow(0 2px 2px #0007)}.item .iname{font-size:10px;line-height:1.1;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis}.item.selected{outline:2px solid #fff0ae;outline-offset:-3px;z-index:3}.item.linked:after{content:'✦';position:absolute;right:3px;top:0;color:var(--gold);font-size:12px}.item .rot{transform:rotate(90deg)}.item.held{opacity:.35}.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{border:1px solid var(--edge);border-top:3px solid var(--rarity,#657990);border-radius:10px;background:#1a222f;padding:10px;display:grid;gap:6px;min-width:0}.cardhead{display:flex;gap:8px;align-items:center}.icon{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#303a49;border-radius:8px}.card strong{font-size:14px}.card .desc{font-size:12px;color:var(--muted);min-height:34px}.cardfoot{display:flex;gap:5px;align-items:center;justify-content:space-between}.cardfoot button{padding:5px 8px;font-size:12px}.price{color:var(--gold);font-weight:700;font-size:13px}.stash{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.stash button{display:flex;align-items:center;gap:5px;font-size:12px;padding:5px 8px}.stash svg{width:24px;height:24px}.detail{min-height:86px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.battlebar{margin-top:12px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.battlebar .primary{flex:1;font-size:17px;padding:13px}.progress{height:8px;background:#131a25;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--mint)}.fight{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.fighter{padding:14px;background:#192230;border:1px solid var(--edge);border-radius:12px}.fighter .face{font-size:30px;color:var(--gold)}.fighter .progress{height:13px;margin:7px 0}.fighter.enemy i{background:var(--red)}.log{background:#151c27;border-radius:9px;max-height:220px;overflow:auto;padding:9px 12px;font:12px/1.6 ui-monospace,monospace;color:#c5d3e2}.overlay{position:fixed;inset:0;background:#090d16c9;display:grid;place-items:center;z-index:10;padding:15px}.hidden{display:none!important}.modal{width:min(780px,100%);max-height:92vh;overflow:auto;background:#222b3a;border:1px solid #53627a;border-radius:18px;padding:24px;box-shadow:0 20px 80px #0007}.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.classcard{text-align:left;padding:14px;display:grid;gap:8px}.classcard svg{width:45px;height:45px}.modal p,.modal li{color:#c6d1de}.modal ul{padding-left:22px}.tag{display:inline-block;background:#303d50;border-radius:5px;padding:2px 6px;font-size:11px;color:var(--muted)}#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#354359;border:1px solid var(--gold);padding:9px 16px;border-radius:10px;z-index:20;display:none;max-width:90vw}.sep{border-top:1px solid var(--edge);margin:12px 0}.recipe{padding:8px 0;border-bottom:1px solid var(--edge)}.muted{color:var(--muted)}@media(max-width:900px){.layout{grid-template-columns:1fr}:root{--cell:clamp(32px,8.5vw,58px)}header{gap:10px}.shop{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}@media(max-width:420px){main{padding:10px}.panel{padding:10px}.item .iname{display:none}}
 .avatar{display:block;width:min(150px,100%);height:105px;margin:auto}.fighter{background:radial-gradient(ellipse at 50% 20%,#3a485e,#192230 75%)}.fighter.enemy{background:radial-gradient(ellipse at 50% 20%,#533d4a,#192230 75%)}.face{text-align:center}.impact .face{animation:impact .24s ease-out}@keyframes impact{25%{transform:translateX(-5px);filter:brightness(1.7)}65%{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.impact .face{animation:none}}
@@ -33,8 +33,18 @@ body[data-theme="violet"]{--gold:#c8a9ff;--mint:#c6a9ff;background:radial-gradie
 .menuGrid .primary small{color:#4b3b22}
 .item > svg{transform:rotate(var(--turn,0deg));flex-shrink:0}
 
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;margin:12px 0}
+.status-value{display:grid;gap:3px;padding:10px;border:1px solid var(--edge);border-radius:9px;background:#1a222f}
+.status-value span{font-size:12px;color:var(--muted)}
+.status-value strong{font-size:19px;color:var(--gold)}
+.status-item{border-top:1px solid var(--edge);padding:8px 0}
+.status-item summary{cursor:pointer;font-weight:600}
+.status-item .tag{margin-left:5px}
+.status-sources{padding-left:20px;font-size:12px;color:var(--muted)}
+.character-status>p:last-child{margin-top:12px}
+
 </style></head>
-<body><header><div class="brand"><div class="crest">✦</div><div><h1>Packbound Ⅲ</h1><small>DUNGEON ARENA</small></div></div>
+<body><header><div class="brand"><div class="crest">✦</div><div><h1>Packbound 0.4</h1><small>DUNGEON ARENA</small></div></div>
 <div class="topstats" id="stats"></div><div class="tools"><button id="portal">Hauptmenü</button><button id="invites" data-pb="invites" hidden>Einladungen</button><button id="save">Speichern</button><button id="load">Laden</button><button id="export">Export</button><button id="import">Import</button><input id="file" type="file" accept=".json" hidden><input id="rivalfile" type="file" accept=".json" hidden><button id="sound">Ton aus</button><button id="help">Hilfe</button><button id="reset">Neu</button></div></header>
 <main id="main"></main><div id="overlay" class="overlay hidden"></div><div id="toast" role="status"></div>
 <script>
@@ -386,6 +396,65 @@ simulate=function(s,e,seed=s.seed){
 
 </script><script>
 'use strict';
+// Preview uses the same item modifiers as the combat simulation.
+function previewItem(it,s){
+ const d=ITEMS[it.key],m=modifiers(it,s.items,s.pockets||[]),sources=[];
+ const base=modifiers(it,[],[]);
+ if(base.damage||base.heal||base.speed||base.crit)
+   sources.push({name:qualityLabel(it.quality),...base});
+ for(const other of s.items){
+   if(other.id===it.id||other.x==null)continue;
+   const v=modifiers(it,[other],[]);
+   const delta={damage:v.damage-base.damage,heal:v.heal-base.heal,speed:v.speed-base.speed,crit:v.crit-base.crit};
+   if(v.links)sources.push({name:ITEMS[other.key].n,...delta});
+ }
+ for(const p of s.pockets||[]){
+   const v=modifiers(it,[],[p]);
+   const delta={damage:v.damage-base.damage,heal:v.heal-base.heal,speed:v.speed-base.speed,crit:v.crit-base.crit};
+   if(v.links)sources.push({name:POCKETS[p.kind].n,...delta});
+ }
+ return {d,m,sources,damage:d.d==null?null:Math.round(d.d+m.damage),
+   heal:d.heal==null?null:d.heal+m.heal,
+   crit:d.t==='weapon'?Math.min(1,.08+(d.crit||0)+m.crit):null,
+   cooldown:d.cd?d.cd/(1+m.speed):null};
+}
+function previewBonuses(v){
+ return [v.damage?'+'+v.damage+' Schaden':'',v.heal?'+'+v.heal+' Heilung':'',
+   v.speed?'+'+Math.round(v.speed*100)+' % Tempo':'',v.crit?'+'+Math.round(v.crit*100)+' % Krit-Chance':''].filter(Boolean).join(' · ');
+}
+function previewRows(it,s){
+ const p=previewItem(it,s),d=p.d;
+ const rows=[
+   p.damage!==null?p.damage+' Schaden pro Treffer':'',
+   p.crit!==null?Math.round(p.crit*100)+' % Krit-Chance':'',
+   p.heal!==null?p.heal+' Heilung '+(d.t==='potion'?'einmalig':'pro Aktivierung'):'',
+   d.block?d.block+' Rüstung '+(d.t==='potion'?'einmalig':'pro Aktivierung'):'',
+   d.sta?d.sta+' Ausdauer pro Angriff':'',
+   p.cooldown!==null?p.cooldown.toLocaleString('de-DE',{maximumFractionDigits:2})+' s Grundintervall nach Boni':'',
+   ...[['poison','Gift'],['burn','Brennen'],['frost','Frost'],['blind','Blendung'],['thorns','Dornen'],['leech','Heilung beim Treffer'],['energy','Ausdauer']].map(([k,n])=>d[k]?d[k]+' '+n:''),
+   d.cleanse?'Entfernt negative Zustände':''
+ ].filter(Boolean);
+ return '<p class="sub">'+(rows.join(' · ')||d.desc)+'</p>'+
+   (p.sources.length?'<ul class="status-sources">'+p.sources.map(v=>'<li>'+v.name+' · '+previewBonuses(v)+'</li>').join('')+'</ul>':'');
+}
+function characterStatus(s){
+ const c=CLASSES[s.cls],a=ABILITIES[s.cls],equipped=s.items.filter(i=>i.x!=null);
+ return '<section class="panel character-status"><div class="eyebrow">Vor dem Kampf</div><h2>Charakterstatus</h2>'+
+   '<p class="sub">'+c.n+' · Werte für deinen aktuellen Rucksack</p>'+
+   '<div class="status-grid">'+[['Leben',c.hp],['Ausdauer',c.sta],['Regeneration','0,85 / s'],['Items',equipped.length]].map(([k,v])=>'<div class="status-value"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>'+
+   '<p class="sub"><strong>'+a.n+'</strong> · alle '+a.cd+' s · '+previewAbility(a)+'</p>'+
+   '<h3>Ausrüstung im Kampf</h3><p class="sub">Wähle ein Item für seine Werte und aktiven Boni. Vorratsitems zählen nicht. Rüstung startet bei 0 und wird im Kampf erzeugt.</p>'+
+   (equipped.map(it=>'<details class="status-item"><summary>'+ITEMS[it.key].n+' <span class="tag">'+qualityLabel(it.quality)+'</span></summary>'+previewRows(it,s)+'</details>').join('')||'<p class="sub">Keine Items ausgerüstet.</p>')+
+   '<p class="sub">Kritische Treffer verursachen 1,5-fachen Schaden. Klassenfähigkeiten, Zustände und Ausdauer können den tatsächlichen Kampfverlauf verändern.</p></section>';
+}
+function previewAbility(a){
+ return [['armor','Rüstung'],['poison','Gift'],['burn','Brennen'],['frost','Frost'],['blind','Blendung'],['thorns','Dornen'],['power','Angriffskraft'],['heal','Heilung']].filter(([k])=>a[k]).map(([k,n])=>a[k]+' '+n).join(' · ');
+}
+
+function qualityLabel(q){return q==='master'?'Meisterhaft':q==='fine'?'Verfeinert':'Gewöhnlich'}
+
+</script><script>
+'use strict';
 const $=id=>document.getElementById(id);
 let state=null,selected=null,rotation=0,mode='',timer=null,toastTimer=null,battle=null,rival=null,soundOn=false,audioCtx=null;
 const iconPaths={
@@ -418,9 +487,9 @@ for(let it of s.items.filter(i=>i.x!=null)){let d=ITEMS[it.key],[w,h]=dims(it.ke
 board+=starOverlay(s,sel);
 let stash=s.items.filter(i=>i.x==null).map(i=>'<button data-select="'+i.id+'" class="'+(selected===i.id?'active':'')+'">'+icon(ITEMS[i.key].ico)+ITEMS[i.key].n+'</button>').join('');
 let details='<p class="sub">Wähle ein Item aus, um es zu bewegen oder zu verkaufen.</p>';
-if(sel){let d=ITEMS[sel.key],m=modifiers(sel,s.items,s.pockets),[w,h]=dims(sel.key,rotation);details='<h3>'+d.n+' <span class="tag">'+w+' × '+h+'</span></h3><p class="sub">'+d.desc+' '+numbers(d)+(m.links?' · '+m.links+' aktive Nachbarschaftsboni':'')+'</p><div class="actions"><button data-act="rotate">↻ Drehen (R)</button><button data-act="stash">In Vorrat</button><button data-act="sell">Verkaufen +'+Math.max(1,Math.floor(d.c/2))+'</button><button data-act="deselect">Abwählen</button></div>'}
+if(sel){let d=ITEMS[sel.key],m=modifiers(sel,s.items,s.pockets),[w,h]=dims(sel.key,rotation);details='<h3>'+d.n+' <span class="tag">'+w+' × '+h+'</span></h3><p class="sub">'+d.desc+' '+numbers(d)+(m.links?' · '+m.links+' aktive Nachbarschaftsboni':'')+'</p>'+(sel.x!=null?previewRows(sel,s):'')+'<div class="actions"><button data-act="rotate">↻ Drehen (R)</button><button data-act="stash">In Vorrat</button><button data-act="sell">Verkaufen +'+Math.max(1,Math.floor(d.c/2))+'</button><button data-act="deselect">Abwählen</button></div>'}
 let shop=s.shop.map((o,i)=>{if(!o)return '<div class="card"><span class="sub">Verkauft</span></div>';let d=ITEMS[o.key];return '<div class="card rarity-'+rarityOf(o.key)+' q-'+(o.quality||'normal')+'" title="'+numbers(d)+'" style="--rarity:'+TYPECOL[d.t]+'"><div class="cardhead"><span class="icon">'+icon(d.ico)+'</span><strong>'+d.n+'</strong></div><div class="desc">'+d.desc+'<br><span class="numbers">'+numbers(d)+'</span>'+compare(d,s)+'</div><div class="cardfoot"><span class="price">'+offerCost(o)+' G '+(o.discount?'· Rabatt':'')+' · '+RARITY_NAMES[rarityOf(o.key)]+' · '+qualityLabel(o.quality)+'</span><button data-buy="'+i+'" '+(s.gold<offerCost(o)?'disabled':'')+'>Kaufen</button><button title="Angebot sperren" aria-label="Angebot sperren" data-lock="'+i+'" class="'+(o.lock?'active':'')+'">'+(o.lock?'🔒':'🔓')+'</button></div></div>'}).join('');
-$('main').innerHTML='<div class="layout"><div class="stack"><section class="panel"><div class="eyebrow">Ausrüstung · '+CLASSES[s.cls].n+'</div><h2>Dein Rucksack</h2><p class="sub">Item auswählen und auf eine freie Zelle setzen. ✦ markiert aktive Boni.</p><div class="boardwrap"><div class="board" id="board">'+board+'</div></div><div class="actions"><button data-act="expand" '+((s.bw>=limits(s)[0]&&s.bh>=limits(s)[1])||s.gold<expansionCost(s)?'disabled':'')+'>Rucksack erweitern '+(s.bw>=limits(s)[0]&&s.bh>=limits(s)[1]?'· maximal':'· '+expansionCost(s)+' G')+'</button><span class="tag">'+s.bw+' × '+s.bh+' Felder</span></div><div class="sep"></div><div class="detail">'+details+'</div><div class="sep"></div><h3>Vorrat</h3><div class="stash">'+(stash||'<span class="sub">Leer</span>')+'</div></section><section class="panel"><div class="eyebrow">Vorbereitung</div><div class="battlebar"><button class="primary" data-act="fight">⚔ Kampf starten</button><button data-act="craft">Crafting</button></div><p class="sub" style="margin-top:8px">'+(rival?'Nächster Gegner: importierter Build · '+CLASSES[rival.cls].n:s.gameMode==='boss'&&s.round%3===0?'Bosskampf steht bevor.':s.gameMode==='tournament'?(s.tour?'Turnierfinale':'Halbfinale'):'Nächster Kampf gegen einen generierten Gegner.') +'</p><div class="actions"><button id="sharebuild">Build exportieren</button><button id="rivalimport">Gegner importieren</button><button id="publish">Build an Server senden</button><button id="fetchrival">Online-Gegner laden</button>' + (rival?'<button id="rivalclear">Gegner entfernen</button>':'') + '</div><div class="sep"></div><h3>Verlauf</h3><div class="row">'+(s.history.map((v,i)=>'<span class="tag" style="color:'+(v?'var(--mint)':'var(--red)')+'">'+(i+1)+' · '+(v?'S':'N')+'</span>').join('')||'<span class="sub">Noch keine Kämpfe</span>')+'</div></section></div><div class="stack"><section class="panel"><div class="eyebrow">Händler</div><div class="row" style="justify-content:space-between"><h2>Shop</h2><button data-act="reroll" '+(s.gold<1?'disabled':'')+'>Neu würfeln · 1 G</button></div><div class="shop">'+shop+'</div><div class="actions"><button data-act="shopupgrade" '+(s.shopLevel>=3||s.gold<shopUpgradeCost(s)?'disabled':'')+'>Shop-Stufe '+s.shopLevel+' · Upgrade '+shopUpgradeCost(s)+' G</button></div></section><section class="panel"><h3>Synergien</h3><p class="sub">Wähle ein Unterstützungsitem aus, um seine Sternfelder zu sehen. Passende Items auf diesen Feldern erhalten Boni. Taschen wirken bei Berührung.</p></section></div></div>';
+$('main').innerHTML='<div class="layout"><div class="stack"><section class="panel"><div class="eyebrow">Ausrüstung · '+CLASSES[s.cls].n+'</div><h2>Dein Rucksack</h2><p class="sub">Item auswählen und auf eine freie Zelle setzen. ✦ markiert aktive Boni.</p><div class="boardwrap"><div class="board" id="board">'+board+'</div></div><div class="actions"><button data-act="expand" '+((s.bw>=limits(s)[0]&&s.bh>=limits(s)[1])||s.gold<expansionCost(s)?'disabled':'')+'>Rucksack erweitern '+(s.bw>=limits(s)[0]&&s.bh>=limits(s)[1]?'· maximal':'· '+expansionCost(s)+' G')+'</button><span class="tag">'+s.bw+' × '+s.bh+' Felder</span></div><div class="sep"></div><div class="detail">'+details+'</div><div class="sep"></div><h3>Vorrat</h3><div class="stash">'+(stash||'<span class="sub">Leer</span>')+'</div></section>'+characterStatus(s)+'<section class="panel"><div class="eyebrow">Vorbereitung</div><div class="battlebar"><button class="primary" data-act="fight">⚔ Kampf starten</button><button data-act="craft">Crafting</button></div><p class="sub" style="margin-top:8px">'+(rival?'Nächster Gegner: importierter Build · '+CLASSES[rival.cls].n:s.gameMode==='boss'&&s.round%3===0?'Bosskampf steht bevor.':s.gameMode==='tournament'?(s.tour?'Turnierfinale':'Halbfinale'):'Nächster Kampf gegen einen generierten Gegner.') +'</p><div class="actions"><button id="sharebuild">Build exportieren</button><button id="rivalimport">Gegner importieren</button><button id="publish">Build an Server senden</button><button id="fetchrival">Online-Gegner laden</button>' + (rival?'<button id="rivalclear">Gegner entfernen</button>':'') + '</div><div class="sep"></div><h3>Verlauf</h3><div class="row">'+(s.history.map((v,i)=>'<span class="tag" style="color:'+(v?'var(--mint)':'var(--red)')+'">'+(i+1)+' · '+(v?'S':'N')+'</span>').join('')||'<span class="sub">Noch keine Kämpfe</span>')+'</div></section></div><div class="stack"><section class="panel"><div class="eyebrow">Händler</div><div class="row" style="justify-content:space-between"><h2>Shop</h2><button data-act="reroll" '+(s.gold<1?'disabled':'')+'>Neu würfeln · 1 G</button></div><div class="shop">'+shop+'</div><div class="actions"><button data-act="shopupgrade" '+(s.shopLevel>=3||s.gold<shopUpgradeCost(s)?'disabled':'')+'>Shop-Stufe '+s.shopLevel+' · Upgrade '+shopUpgradeCost(s)+' G</button></div></section><section class="panel"><h3>Synergien</h3><p class="sub">Wähle ein Unterstützungsitem aus, um seine Sternfelder zu sehen. Passende Items auf diesen Feldern erhalten Boni. Taschen wirken bei Berührung.</p></section></div></div>';
 }
 function selectItem(id){let it=state.items.find(i=>i.id===id);if(!it)return;selected=id;rotation=it.rot;render()}
 // Prefer the current top-left corner, then the nearest free position.
@@ -441,7 +510,6 @@ function rotateSelected(it){
 }
 function place(x,y){let it=state.items.find(i=>i.id===selected);if(!it)return false;if(!fits(state,it.key,rotation,x,y,it.id)){toast('Hier ist kein Platz.');return false}it.x=x;it.y=y;it.rot=rotation;selected=null;render();offerNearbyCraft(it.id);return true}
 function compare(d,s){let field=d.t==='weapon'?'d':d.t==='heal'?'heal':d.t==='guard'?'block':null;if(!field)return '';let own=s.items.filter(i=>i.x!=null&&ITEMS[i.key].t===d.t).map(i=>ITEMS[i.key][field]||0);if(!own.length)return '';let delta=(d[field]||0)-Math.max(...own);return '<br><span class="compare">Basiswert '+(delta>0?'+':'')+delta+' ggü. bestem ausgerüsteten Item</span>'}
-function qualityLabel(q){return q==='master'?'Meisterhaft':q==='fine'?'Verfeinert':'Gewöhnlich'}
 function shopUpgradeCost(s){return 6+s.shopLevel*4}
 function starOverlay(s,sel){if(!sel||sel.x==null||!ITEMS[sel.key].buff)return '';
  let coords=stars(sel).filter(([x,y])=>x>=0&&y>=0&&x<8&&y<8);
@@ -566,7 +634,7 @@ choose();
 
 </script><script>
 'use strict';
-// Packbound v0.3: account, authoritative server actions and bounded matchmaking.
+// Packbound v0.4: account, authoritative server actions and bounded matchmaking.
 (() => {
  let account=null,csrfToken='',remote=false,revision=0,busy=false,pending=null,replayOnly=false;
  let waitingId=null,pollTimer=null,pollDeadline=0,installed=false,homeVisible=true;
@@ -616,7 +684,7 @@ choose();
  function showHome(){
    clearTimeout(pollTimer);waitingId=null;homeVisible=true;remote=false;pending=null;replayOnly=false;
    state=null;selected=null;mode='';for(const id of ['save','load','export','import'])$(id).hidden=true;document.body.classList.add('homeView');$('main').innerHTML='';$('stats').innerHTML='';
-   modal('<div class="eyebrow">Dungeon Arena</div><h2>Packbound v0.3</h2><p>Kampagne spielen, Builds teilen und gegen andere antreten.</p><div class="menuGrid">'+
+   modal('<div class="eyebrow">Dungeon Arena</div><h2>Packbound v0.4</h2><p>Kampagne spielen, Builds teilen und gegen andere antreten.</p><div class="menuGrid">'+
     (account?'<button data-pb="online"><strong>Online spielen</strong><small>Account '+esc(account.username)+'</small></button>'+
       '<button data-pb="profile"><strong>Mein Profil</strong><small>Fortschritt und Designs</small></button>'+
       '<button data-pb="history"><strong>Battle-Verlauf</strong><small>Ergebnisse und Replays</small></button>'+

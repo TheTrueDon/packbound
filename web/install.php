@@ -56,7 +56,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
 function h($v){return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 ?>
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Packbound Installation</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><main style="max-width:680px"><section class="panel"><div class="eyebrow">Packbound v0.3</div><h2>Installation</h2>
+<body><main style="max-width:680px"><section class="panel"><div class="eyebrow">Packbound v0.4</div><h2>Installation</h2>
 <?php if($done): ?><p>Installation abgeschlossen. Der Installer ist gesperrt.</p><a href="index.html">Zum Spiel</a>
 <?php else: ?>
 <?php if($error): ?><p role="alert" style="color:#ff9797"><?=h($error)?></p><?php endif; ?>
