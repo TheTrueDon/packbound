@@ -1,0 +1,16 @@
+# Installation and runtime secrets
+web/private/setup-key.php
+web/private/config.php
+web/private/config-*.php
+web/private/install-guard.php
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.sql.gz
+*.zip
+.DS_Store
+.idea/
+.vscode/
+__pycache__/

@@ -1,0 +1,54 @@
+# Packbound v0.3
+
+Ein Browser-Autobattler mit Rucksack-Inventar, Crafting und einer eigenständig spielbaren Offline-Kampagne. Das Online-Spiel verwendet PHP und MySQL/MariaDB und ist für kleine Gruppen auf Webhosting wie STRATO ausgelegt.
+
+## Funktionen
+
+- Klassen, Items mit Qualität, platzierbare Formen, Taschen und Synergien
+- Shop, Crafting, automatische Kämpfe und Kampfprotokolle
+- Offline-Kampagne mit mehreren Modi und KI-Schwierigkeiten
+- Adminverwaltete Accounts, Online-Spielstände und serverseitige Regeln
+- Arena gegen gespeicherte Builds, Live-Zufallssuche und Herausforderungen
+- Rangliste, Belohnungen, Replays und zeitlich begrenzte Warteschlangen
+- Beute bei KI- und ungewerteten PvP-Siegen; PvP-Beute ist eine Kopie
+
+## Schnellstart für Offline-Spiel
+
+`web/Offline_Kampagne.html` im Browser öffnen. Die Kampagne läuft ohne Server. Spielstände liegen im Browser und werden nicht in die Online-Rangliste übernommen.
+
+## Installation auf einem Webserver
+
+Voraussetzungen sind PHP 8.2+ (64 Bit) mit PDO MySQL und Sessions, eine vorhandene MySQL-/MariaDB-Datenbank mit InnoDB und utf8mb4, HTTPS und Schreibrechte für PHP im Ordner `private/` während der Installation.
+
+1. Repository lokal auschecken.
+2. Im Projektordner `python3 tools/prepare_install.py` ausführen und den ausgegebenen Installationsschlüssel sicher aufbewahren.
+3. Den **Inhalt von `web/`** einschließlich versteckter `.htaccess`-Dateien hochladen. Der lokal erzeugte Schlüssel muss als `private/setup-key.php` mitkommen.
+4. Über HTTPS `install.php` öffnen. Schlüssel, Datenbankzugang, freies Tabellenpräfix und ersten Administrator eingeben.
+5. Nach Abschluss das Spielverzeichnis öffnen und als Administrator Spieler anlegen.
+
+Der Installer legt Tabellen in der bestehenden Datenbank an und deaktiviert sich nach Erstellung von `private/config.php`. Niemals diese Datei oder den Installationsschlüssel einchecken. Prüfe nach der Installation, dass `private/` nicht öffentlich lesbar ist und `install.php` HTTP 410 liefert. Mehr Details und Fehlerbehebung stehen in [der Installationsanleitung](docs/wiki/Installation.md).
+
+## Projektstruktur
+
+| Pfad | Inhalt |
+| --- | --- |
+| `web/` | Vollständige Webanwendung für den Upload |
+| `web/assets/` | Browseroberfläche und lokale Spielregeln |
+| `web/private/` | PHP-Regeln, Katalog, Datenbankschema und Serverlogik |
+| `tools/` | Lokale Vorbereitung der Installation |
+| `tests/` | PHP-Regel- und Beutetests |
+| `docs/wiki/` | Versionierte Wiki-Seiten und Betriebsdokumentation |
+
+## Tests
+
+`php tests/rules.php` und `php tests/loot.php` führen Datenbank-unabhängige PHP-Tests aus. Für einen vollständigen Online-Test wird eine separate Testdatenbank benötigt. Die Browserdateien lassen sich mit `node --check web/assets/ui.js` auf Syntax prüfen.
+
+## Sicherheit und Betrieb
+
+Datenbank und `web/private/config.php` regelmäßig außerhalb des Webroots sichern. PHP-Konfiguration, Schlüssel und Zugangsdaten gehören nicht ins Repository. Für öffentlich erreichbare Installationen HTTPS und funktionierenden Zugriffsschutz für `private/` prüfen. Bei MySQL-DDL können nach einem Installationsfehler einzelne Tabellen zurückbleiben. Vor dem Entfernen immer Präfix und Backup prüfen.
+
+[Architektur](docs/wiki/Architektur.md) · [Spielregeln](docs/wiki/Spielregeln.md) · [Betrieb](docs/wiki/Betrieb.md) · [Änderungen](CHANGELOG.md)
+
+## Lizenz
+
+Für dieses Projekt wurde bisher keine Lizenz festgelegt. Eine Veröffentlichung des Codes allein erteilt keine allgemeine Nutzungslizenz.
