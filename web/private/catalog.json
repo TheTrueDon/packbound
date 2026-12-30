@@ -1,0 +1,1399 @@
+{
+  "items": {
+    "blade": {
+      "n": "Eisenklinge",
+      "w": 1,
+      "h": 3,
+      "c": 5,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 2.1,
+      "d": 8,
+      "sta": 2,
+      "desc": "Schlägt regelmäßig zu."
+    },
+    "dagger": {
+      "n": "Flinker Dolch",
+      "w": 1,
+      "h": 2,
+      "c": 3,
+      "t": "weapon",
+      "ico": "dagger",
+      "cd": 1.15,
+      "d": 4,
+      "sta": 1,
+      "desc": "Schneller Angriff."
+    },
+    "axe": {
+      "n": "Streitaxt",
+      "w": 2,
+      "h": 3,
+      "c": 8,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 2.8,
+      "d": 14,
+      "sta": 3,
+      "desc": "Langsamer, kräftiger Hieb."
+    },
+    "wand": {
+      "n": "Glutstab",
+      "w": 1,
+      "h": 3,
+      "c": 7,
+      "t": "weapon",
+      "ico": "wand",
+      "cd": 2.4,
+      "d": 5,
+      "sta": 2,
+      "burn": 2,
+      "desc": "Verursacht zusätzlich Brennen."
+    },
+    "fang": {
+      "n": "Giftzahn",
+      "w": 1,
+      "h": 2,
+      "c": 5,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 1.8,
+      "d": 3,
+      "sta": 1,
+      "poison": 2,
+      "desc": "Verstärkt Gift bei jedem Treffer."
+    },
+    "shield": {
+      "n": "Holzschild",
+      "w": 2,
+      "h": 2,
+      "c": 5,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 3,
+      "block": 6,
+      "desc": "Erzeugt regelmäßig Rüstung."
+    },
+    "plate": {
+      "n": "Eisenpanzer",
+      "w": 2,
+      "h": 3,
+      "c": 9,
+      "t": "guard",
+      "ico": "armor",
+      "cd": 3.5,
+      "block": 12,
+      "desc": "Erzeugt viel Rüstung."
+    },
+    "apple": {
+      "n": "Apfel",
+      "w": 1,
+      "h": 1,
+      "c": 2,
+      "t": "heal",
+      "ico": "apple",
+      "cd": 3,
+      "heal": 3,
+      "desc": "Heilt regelmäßig."
+    },
+    "herb": {
+      "n": "Heilkraut",
+      "w": 1,
+      "h": 2,
+      "c": 3,
+      "t": "heal",
+      "ico": "herb",
+      "cd": 4,
+      "heal": 6,
+      "desc": "Heilt regelmäßig."
+    },
+    "flask": {
+      "n": "Heiltrank",
+      "w": 1,
+      "h": 2,
+      "c": 5,
+      "t": "potion",
+      "ico": "potion",
+      "heal": 24,
+      "desc": "Einmalig bei weniger als 40 % Leben."
+    },
+    "whet": {
+      "n": "Wetzstein",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "support",
+      "ico": "stone",
+      "buff": "weapon",
+      "bonus": 3,
+      "desc": "Angrenzende Waffen verursachen +3 Schaden."
+    },
+    "gem": {
+      "n": "Fokuskristall",
+      "w": 1,
+      "h": 1,
+      "c": 5,
+      "t": "support",
+      "ico": "gem",
+      "buff": "all",
+      "bonus": 0.15,
+      "desc": "Angrenzende aktive Items laden 15 % schneller."
+    },
+    "belt": {
+      "n": "Kräuterband",
+      "w": 1,
+      "h": 2,
+      "c": 4,
+      "t": "support",
+      "ico": "herb",
+      "buff": "heal",
+      "bonus": 3,
+      "desc": "Angrenzende Heilitems heilen +3."
+    },
+    "tonic": {
+      "n": "Ausdauertrank",
+      "w": 1,
+      "h": 2,
+      "c": 4,
+      "t": "potion",
+      "ico": "potion",
+      "energy": 20,
+      "desc": "Einmalig bei niedriger Ausdauer."
+    },
+    "wood": {
+      "n": "Holzstück",
+      "w": 2,
+      "h": 1,
+      "c": 2,
+      "t": "material",
+      "ico": "wood",
+      "desc": "Material für Rezepte."
+    },
+    "stone": {
+      "n": "Eisenbrocken",
+      "w": 1,
+      "h": 1,
+      "c": 2,
+      "t": "material",
+      "ico": "stone",
+      "desc": "Material für Rezepte."
+    },
+    "spear": {
+      "n": "Eisenlanze",
+      "w": 1,
+      "h": 4,
+      "c": 11,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 2.5,
+      "d": 12,
+      "sta": 2,
+      "desc": "Reichhaltiger Schaden pro Angriff."
+    },
+    "flame": {
+      "n": "Flammenklinge",
+      "w": 2,
+      "h": 3,
+      "c": 14,
+      "t": "weapon",
+      "ico": "wand",
+      "cd": 2.3,
+      "d": 11,
+      "sta": 2,
+      "burn": 3,
+      "desc": "Hieb mit zusätzlichem Brennen."
+    },
+    "venom": {
+      "n": "Alchemieklinge",
+      "w": 1,
+      "h": 3,
+      "c": 10,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 1.7,
+      "d": 6,
+      "sta": 1,
+      "poison": 3,
+      "desc": "Schnelle Waffe mit Gift."
+    },
+    "tower": {
+      "n": "Turmschild",
+      "w": 2,
+      "h": 3,
+      "c": 12,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 2.8,
+      "block": 12,
+      "desc": "Starke regelmäßige Rüstung."
+    },
+    "elixir": {
+      "n": "Lebenselixier",
+      "w": 2,
+      "h": 2,
+      "c": 9,
+      "t": "heal",
+      "ico": "potion",
+      "cd": 3.5,
+      "heal": 10,
+      "desc": "Heilt große Mengen regelmäßig."
+    },
+    "club": {
+      "n": "Eichenkeule",
+      "w": 2,
+      "h": 2,
+      "c": 5,
+      "t": "weapon",
+      "ico": "wood",
+      "cd": 2.5,
+      "d": 9,
+      "sta": 2,
+      "desc": "Solider Nahkampftreffer."
+    },
+    "rapier": {
+      "n": "Duellklinge",
+      "w": 1,
+      "h": 3,
+      "c": 8,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 1.6,
+      "d": 5,
+      "sta": 1,
+      "crit": 0.18,
+      "desc": "Erhöhte Krit-Chance."
+    },
+    "ember": {
+      "n": "Glutkugel",
+      "w": 1,
+      "h": 1,
+      "c": 5,
+      "t": "support",
+      "ico": "wand",
+      "buff": "weapon",
+      "bonus": 2,
+      "desc": "Angrenzende Waffen erhalten +2 Schaden."
+    },
+    "thorn": {
+      "n": "Dornenpanzer",
+      "w": 2,
+      "h": 2,
+      "c": 8,
+      "t": "guard",
+      "ico": "armor",
+      "cd": 4,
+      "block": 5,
+      "thorns": 3,
+      "desc": "Gibt Rüstung und reflektiert 3 Schaden pro Treffer."
+    },
+    "ring": {
+      "n": "Lebensring",
+      "w": 1,
+      "h": 1,
+      "c": 6,
+      "t": "heal",
+      "ico": "gem",
+      "cd": 2.5,
+      "heal": 2,
+      "desc": "Heilt in kurzen Abständen."
+    },
+    "vamp": {
+      "n": "Vampirklinge",
+      "w": 1,
+      "h": 3,
+      "c": 10,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 2,
+      "d": 6,
+      "sta": 2,
+      "leech": 3,
+      "desc": "Heilt bei einem Treffer 3 Leben."
+    },
+    "clock": {
+      "n": "Runenuhr",
+      "w": 2,
+      "h": 1,
+      "c": 7,
+      "t": "support",
+      "ico": "gem",
+      "buff": "all",
+      "bonus": 0.22,
+      "desc": "Angrenzende aktive Items laden 22 % schneller."
+    },
+    "tonic2": {
+      "n": "Rüsttrank",
+      "w": 1,
+      "h": 2,
+      "c": 4,
+      "t": "potion",
+      "ico": "potion",
+      "block": 15,
+      "desc": "Einmalig bei weniger als 60 % Leben: +15 Rüstung."
+    },
+    "antidote": {
+      "n": "Gegengift",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "potion",
+      "ico": "potion",
+      "cleanse": true,
+      "desc": "Entfernt einmalig Gift und Brennen."
+    },
+    "salad": {
+      "n": "Kräutermahl",
+      "w": 2,
+      "h": 1,
+      "c": 5,
+      "t": "heal",
+      "ico": "herb",
+      "cd": 3.3,
+      "heal": 5,
+      "desc": "Heilt regelmäßig."
+    },
+    "buckler": {
+      "n": "Rundschild",
+      "w": 1,
+      "h": 2,
+      "c": 4,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 2.8,
+      "block": 4,
+      "desc": "Erzeugt kleine Mengen Rüstung."
+    },
+    "axe2": {
+      "n": "Kriegsaxt",
+      "w": 2,
+      "h": 3,
+      "c": 15,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 3,
+      "d": 19,
+      "sta": 3,
+      "desc": "Schwerer Treffer mit hoher Ausdauerlast."
+    },
+    "lucky": {
+      "n": "Glücksstein",
+      "w": 1,
+      "h": 1,
+      "c": 5,
+      "t": "support",
+      "ico": "gem",
+      "buff": "crit",
+      "bonus": 0.12,
+      "desc": "Angrenzende Waffen erhalten +12 % Krit-Chance."
+    },
+    "coal": {
+      "n": "Kohlestück",
+      "w": 1,
+      "h": 1,
+      "c": 2,
+      "t": "material",
+      "ico": "stone",
+      "desc": "Material für Feuerrezepte."
+    },
+    "frost": {
+      "n": "Frostamulett",
+      "w": 1,
+      "h": 2,
+      "c": 6,
+      "t": "support",
+      "ico": "gem",
+      "buff": "all",
+      "bonus": 0.18,
+      "desc": "Angrenzende aktive Items laden 18 % schneller."
+    },
+    "frostblade": {
+      "n": "Frostklinge",
+      "w": 1,
+      "h": 3,
+      "c": 9,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 2,
+      "d": 7,
+      "sta": 2,
+      "frost": 2,
+      "desc": "Verlangsamt gegnerische Items."
+    },
+    "blindwand": {
+      "n": "Nebelrute",
+      "w": 1,
+      "h": 3,
+      "c": 8,
+      "t": "weapon",
+      "ico": "wand",
+      "cd": 2.2,
+      "d": 5,
+      "sta": 1,
+      "blind": 2,
+      "desc": "Blendet den Gegner."
+    },
+    "mace": {
+      "n": "Runenstreitkolben",
+      "w": 2,
+      "h": 2,
+      "c": 8,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 2.6,
+      "d": 12,
+      "sta": 2,
+      "desc": "Kräftiger Runenhieb."
+    },
+    "frostbow": {
+      "n": "Eisbogen",
+      "w": 2,
+      "h": 3,
+      "c": 13,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 2.4,
+      "d": 9,
+      "sta": 2,
+      "frost": 3,
+      "desc": "Verlangsamt gegnerische Items."
+    },
+    "sunblade": {
+      "n": "Sonnenklinge",
+      "w": 1,
+      "h": 4,
+      "c": 17,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 2.3,
+      "d": 13,
+      "sta": 2,
+      "burn": 3,
+      "desc": "Hieb und Brennen."
+    },
+    "needle": {
+      "n": "Giftstachel",
+      "w": 1,
+      "h": 1,
+      "c": 5,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 1.4,
+      "d": 2,
+      "sta": 1,
+      "poison": 1,
+      "desc": "Kleiner, schneller Giftangriff."
+    },
+    "reaver": {
+      "n": "Schattenhauer",
+      "w": 2,
+      "h": 3,
+      "c": 15,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 2.8,
+      "d": 15,
+      "sta": 3,
+      "leech": 5,
+      "desc": "Heilt bei Treffern."
+    },
+    "thornwhip": {
+      "n": "Dornenrute",
+      "w": 1,
+      "h": 3,
+      "c": 9,
+      "t": "weapon",
+      "ico": "herb",
+      "cd": 2,
+      "d": 6,
+      "sta": 2,
+      "poison": 1,
+      "desc": "Treffer verursachen Gift."
+    },
+    "storm": {
+      "n": "Sturmspeer",
+      "w": 1,
+      "h": 4,
+      "c": 14,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 1.9,
+      "d": 8,
+      "sta": 2,
+      "blind": 1,
+      "desc": "Schneller Speer mit Blendung."
+    },
+    "emberknife": {
+      "n": "Glutdolch",
+      "w": 1,
+      "h": 2,
+      "c": 7,
+      "t": "weapon",
+      "ico": "dagger",
+      "cd": 1.3,
+      "d": 4,
+      "sta": 1,
+      "burn": 1,
+      "desc": "Schneller Feuerangriff."
+    },
+    "crusher": {
+      "n": "Bergbrecher",
+      "w": 2,
+      "h": 3,
+      "c": 18,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 3.2,
+      "d": 22,
+      "sta": 4,
+      "desc": "Sehr schwerer Hieb."
+    },
+    "bloodfang": {
+      "n": "Blutzahn",
+      "w": 1,
+      "h": 2,
+      "c": 10,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 1.7,
+      "d": 5,
+      "sta": 2,
+      "leech": 3,
+      "desc": "Heilt bei Treffern."
+    },
+    "iceguard": {
+      "n": "Frostschild",
+      "w": 2,
+      "h": 2,
+      "c": 9,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 3,
+      "block": 7,
+      "frost": 1,
+      "desc": "Rüstung und Frost auf den Gegner."
+    },
+    "mirror": {
+      "n": "Spiegelpanzer",
+      "w": 2,
+      "h": 3,
+      "c": 14,
+      "t": "guard",
+      "ico": "armor",
+      "cd": 3.5,
+      "block": 10,
+      "thorns": 5,
+      "desc": "Rüstung und 5 reflektierter Schaden."
+    },
+    "ward": {
+      "n": "Runenwache",
+      "w": 1,
+      "h": 2,
+      "c": 6,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 2.5,
+      "block": 4,
+      "desc": "Rasche kleine Rüstungsboni."
+    },
+    "briar": {
+      "n": "Dornenring",
+      "w": 1,
+      "h": 1,
+      "c": 7,
+      "t": "guard",
+      "ico": "gem",
+      "cd": 4,
+      "block": 2,
+      "thorns": 4,
+      "desc": "Reflektiert Schaden und gibt Rüstung."
+    },
+    "tea": {
+      "n": "Heiltee",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "heal",
+      "ico": "potion",
+      "cd": 4,
+      "heal": 5,
+      "desc": "Heilt regelmäßig."
+    },
+    "bread": {
+      "n": "Reisebrot",
+      "w": 2,
+      "h": 1,
+      "c": 5,
+      "t": "heal",
+      "ico": "wood",
+      "cd": 3,
+      "heal": 4,
+      "desc": "Heilt regelmäßig."
+    },
+    "spring": {
+      "n": "Quellstein",
+      "w": 2,
+      "h": 2,
+      "c": 12,
+      "t": "heal",
+      "ico": "gem",
+      "cd": 3,
+      "heal": 9,
+      "desc": "Starke Heilung."
+    },
+    "bloodpotion": {
+      "n": "Notfalltrank",
+      "w": 1,
+      "h": 2,
+      "c": 7,
+      "t": "potion",
+      "ico": "potion",
+      "heal": 35,
+      "desc": "Heilt einmalig unter 40 % Leben."
+    },
+    "rune": {
+      "n": "Schadensrune",
+      "w": 1,
+      "h": 1,
+      "c": 6,
+      "t": "support",
+      "ico": "gem",
+      "buff": "weapon",
+      "bonus": 4,
+      "stars": [
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "desc": "Waffen an den Sternen erhalten +4 Schaden."
+    },
+    "leaf": {
+      "n": "Heilblatt",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "support",
+      "ico": "herb",
+      "buff": "heal",
+      "bonus": 4,
+      "stars": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "desc": "Heilitems an den Sternen heilen +4."
+    },
+    "hourglass": {
+      "n": "Sandglas",
+      "w": 1,
+      "h": 2,
+      "c": 8,
+      "t": "support",
+      "ico": "gem",
+      "buff": "all",
+      "bonus": 0.25,
+      "stars": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "desc": "Aktive Items rechts laden 25 % schneller."
+    },
+    "lens": {
+      "n": "Kritiklinse",
+      "w": 1,
+      "h": 1,
+      "c": 7,
+      "t": "support",
+      "ico": "gem",
+      "buff": "crit",
+      "bonus": 0.22,
+      "stars": [
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "desc": "Waffen an den Sternen erhalten +22 % Krit-Chance."
+    },
+    "hammer": {
+      "n": "Schmiedesiegel",
+      "w": 2,
+      "h": 1,
+      "c": 9,
+      "t": "support",
+      "ico": "stone",
+      "buff": "weapon",
+      "bonus": 5,
+      "stars": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "desc": "Waffen unter dem Siegel erhalten +5 Schaden."
+    },
+    "embercore": {
+      "n": "Glutkern",
+      "w": 1,
+      "h": 1,
+      "c": 8,
+      "t": "support",
+      "ico": "wand",
+      "buff": "all",
+      "bonus": 0.2,
+      "stars": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "desc": "Aktive Items an den Sternen laden 20 % schneller."
+    },
+    "ironwood": {
+      "n": "Eisenholz",
+      "w": 2,
+      "h": 1,
+      "c": 4,
+      "t": "material",
+      "ico": "wood",
+      "desc": "Material für seltene Rezepte."
+    },
+    "crystal": {
+      "n": "Frostsplitter",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "material",
+      "ico": "gem",
+      "desc": "Material für Frostrezepte."
+    },
+    "sap": {
+      "n": "Giftessenz",
+      "w": 1,
+      "h": 1,
+      "c": 4,
+      "t": "material",
+      "ico": "potion",
+      "desc": "Material für Giftrezepte."
+    },
+    "relicguard": {
+      "n": "Wächterkern",
+      "w": 1,
+      "h": 2,
+      "c": 11,
+      "t": "guard",
+      "ico": "shield",
+      "cd": 2.6,
+      "block": 8,
+      "cls": "guardian",
+      "rarity": "epic",
+      "desc": "Klassenrelikt mit starker Rüstung."
+    },
+    "relichunt": {
+      "n": "Jägersiegel",
+      "w": 1,
+      "h": 2,
+      "c": 10,
+      "t": "weapon",
+      "ico": "fang",
+      "cd": 1.5,
+      "d": 5,
+      "sta": 1,
+      "poison": 3,
+      "cls": "hunter",
+      "rarity": "epic",
+      "desc": "Exklusive Giftwaffe."
+    },
+    "relicmage": {
+      "n": "Phönixstab",
+      "w": 1,
+      "h": 4,
+      "c": 14,
+      "t": "weapon",
+      "ico": "wand",
+      "cd": 2.1,
+      "d": 8,
+      "sta": 2,
+      "burn": 4,
+      "cls": "mage",
+      "rarity": "epic",
+      "desc": "Exklusiver Feuerstab."
+    },
+    "relicwar": {
+      "n": "Berserkeraxt",
+      "w": 2,
+      "h": 3,
+      "c": 15,
+      "t": "weapon",
+      "ico": "axe",
+      "cd": 2.7,
+      "d": 17,
+      "sta": 3,
+      "cls": "warrior",
+      "rarity": "epic",
+      "desc": "Exklusive schwere Axt."
+    },
+    "relicalc": {
+      "n": "Alchemistenkelch",
+      "w": 2,
+      "h": 2,
+      "c": 11,
+      "t": "heal",
+      "ico": "potion",
+      "cd": 3,
+      "heal": 10,
+      "cls": "alchemist",
+      "rarity": "epic",
+      "desc": "Exklusives Heilrelikt."
+    },
+    "relicduel": {
+      "n": "Duellantenklinge",
+      "w": 1,
+      "h": 3,
+      "c": 12,
+      "t": "weapon",
+      "ico": "sword",
+      "cd": 1.5,
+      "d": 7,
+      "sta": 1,
+      "crit": 0.25,
+      "cls": "duelist",
+      "rarity": "epic",
+      "desc": "Exklusive Krit-Waffe."
+    },
+    "crown": {
+      "n": "Krone der Glut",
+      "w": 2,
+      "h": 2,
+      "c": 18,
+      "t": "support",
+      "ico": "gem",
+      "buff": "weapon",
+      "bonus": 6,
+      "stars": [
+        [
+          -1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "rarity": "legendary",
+      "desc": "Waffen an den Sternen erhalten +6 Schaden."
+    },
+    "froststaff": {
+      "n": "Eiszepter",
+      "w": 1,
+      "h": 4,
+      "c": 14,
+      "t": "weapon",
+      "ico": "wand",
+      "cd": 2.2,
+      "d": 7,
+      "sta": 2,
+      "frost": 3,
+      "cls": "frostmage",
+      "desc": "Klassenwaffe mit starkem Frost."
+    },
+    "thornmail": {
+      "n": "Rankenpanzer",
+      "w": 2,
+      "h": 3,
+      "c": 14,
+      "t": "guard",
+      "ico": "armor",
+      "cd": 3,
+      "block": 9,
+      "thorns": 6,
+      "cls": "thornknight",
+      "desc": "Reflektiert 6 Schaden und gibt Rüstung."
+    },
+    "sunherb": {
+      "n": "Sonnenkraut",
+      "w": 1,
+      "h": 2,
+      "c": 8,
+      "t": "heal",
+      "ico": "herb",
+      "cd": 3,
+      "heal": 7,
+      "rarity": "epic",
+      "desc": "Heilt regelmäßig."
+    }
+  },
+  "shapes": {
+    "axe": [
+      "11",
+      "11",
+      "10"
+    ],
+    "plate": [
+      "11",
+      "11",
+      "01"
+    ],
+    "tower": [
+      "11",
+      "11",
+      "10"
+    ],
+    "flame": [
+      "11",
+      "10",
+      "10"
+    ],
+    "frostbow": [
+      "11",
+      "01",
+      "11"
+    ],
+    "crusher": [
+      "11",
+      "11",
+      "01"
+    ],
+    "reaver": [
+      "11",
+      "10",
+      "11"
+    ],
+    "relicwar": [
+      "11",
+      "11",
+      "10"
+    ]
+  },
+  "classes": {
+    "guardian": {
+      "n": "Wächter",
+      "ico": "shield",
+      "hp": 115,
+      "sta": 10,
+      "start": [
+        "blade",
+        "shield",
+        "apple"
+      ],
+      "desc": "115 Leben · Rüstung und Ausdauer"
+    },
+    "hunter": {
+      "n": "Jäger",
+      "ico": "dagger",
+      "hp": 95,
+      "sta": 12,
+      "start": [
+        "dagger",
+        "fang",
+        "apple"
+      ],
+      "desc": "95 Leben · schnelle Angriffe und Gift"
+    },
+    "mage": {
+      "n": "Glutmagier",
+      "ico": "wand",
+      "hp": 95,
+      "sta": 10,
+      "start": [
+        "wand",
+        "gem",
+        "herb"
+      ],
+      "desc": "95 Leben · Brennen und Synergien"
+    },
+    "warrior": {
+      "n": "Kämpfer",
+      "ico": "axe",
+      "hp": 105,
+      "sta": 11,
+      "start": [
+        "axe",
+        "whet",
+        "apple"
+      ],
+      "desc": "105 Leben · kräftige Treffer"
+    },
+    "alchemist": {
+      "n": "Alchemist",
+      "ico": "potion",
+      "hp": 100,
+      "sta": 11,
+      "start": [
+        "fang",
+        "herb",
+        "flask"
+      ],
+      "desc": "100 Leben · Gift und Heilung"
+    },
+    "duelist": {
+      "n": "Duellant",
+      "ico": "sword",
+      "hp": 100,
+      "sta": 12,
+      "start": [
+        "rapier",
+        "lucky",
+        "buckler"
+      ],
+      "desc": "100 Leben · schnelle kritische Treffer"
+    },
+    "frostmage": {
+      "n": "Frostmagier",
+      "ico": "wand",
+      "hp": 95,
+      "sta": 11,
+      "start": [
+        "frostblade",
+        "gem",
+        "apple"
+      ],
+      "desc": "95 Leben · verlangsamt Gegner"
+    },
+    "thornknight": {
+      "n": "Dornenritter",
+      "ico": "shield",
+      "hp": 110,
+      "sta": 10,
+      "start": [
+        "blade",
+        "thorn",
+        "apple"
+      ],
+      "desc": "110 Leben · reflektiert Treffer"
+    }
+  },
+  "recipes": [
+    {
+      "a": [
+        "wood",
+        "stone"
+      ],
+      "out": "axe"
+    },
+    {
+      "a": [
+        "blade",
+        "stone"
+      ],
+      "out": "spear"
+    },
+    {
+      "a": [
+        "blade",
+        "wand"
+      ],
+      "out": "flame"
+    },
+    {
+      "a": [
+        "dagger",
+        "fang"
+      ],
+      "out": "venom"
+    },
+    {
+      "a": [
+        "shield",
+        "stone"
+      ],
+      "out": "tower"
+    },
+    {
+      "a": [
+        "herb",
+        "flask"
+      ],
+      "out": "elixir"
+    },
+    {
+      "a": [
+        "club",
+        "stone"
+      ],
+      "out": "axe2"
+    },
+    {
+      "a": [
+        "blade",
+        "fang"
+      ],
+      "out": "vamp"
+    },
+    {
+      "a": [
+        "shield",
+        "thorn"
+      ],
+      "out": "plate"
+    },
+    {
+      "a": [
+        "wand",
+        "coal"
+      ],
+      "out": "flame"
+    },
+    {
+      "a": [
+        "apple",
+        "herb"
+      ],
+      "out": "salad"
+    },
+    {
+      "a": [
+        "herb",
+        "coal"
+      ],
+      "out": "sunherb"
+    },
+    {
+      "a": [
+        "frostblade",
+        "crystal"
+      ],
+      "out": "froststaff"
+    },
+    {
+      "a": [
+        "thorn",
+        "plate"
+      ],
+      "out": "thornmail"
+    },
+    {
+      "a": [
+        "blade",
+        "crystal"
+      ],
+      "out": "frostblade"
+    },
+    {
+      "a": [
+        "wand",
+        "crystal"
+      ],
+      "out": "blindwand"
+    },
+    {
+      "a": [
+        "shield",
+        "crystal"
+      ],
+      "out": "iceguard"
+    },
+    {
+      "a": [
+        "dagger",
+        "sap"
+      ],
+      "out": "needle"
+    },
+    {
+      "a": [
+        "fang",
+        "sap"
+      ],
+      "out": "relichunt"
+    },
+    {
+      "a": [
+        "blade",
+        "coal"
+      ],
+      "out": "emberknife"
+    },
+    {
+      "a": [
+        "axe",
+        "ironwood"
+      ],
+      "out": "crusher"
+    },
+    {
+      "a": [
+        "whet",
+        "gem"
+      ],
+      "out": "rune"
+    },
+    {
+      "a": [
+        "herb",
+        "gem"
+      ],
+      "out": "leaf"
+    },
+    {
+      "a": [
+        "clock",
+        "stone"
+      ],
+      "out": "hourglass"
+    },
+    {
+      "a": [
+        "lucky",
+        "gem"
+      ],
+      "out": "lens"
+    },
+    {
+      "a": [
+        "flame",
+        "coal"
+      ],
+      "out": "sunblade"
+    },
+    {
+      "a": [
+        "thorn",
+        "plate"
+      ],
+      "out": "mirror"
+    },
+    {
+      "a": [
+        "vamp",
+        "sap"
+      ],
+      "out": "reaver"
+    },
+    {
+      "a": [
+        "apple",
+        "flask"
+      ],
+      "out": "bloodpotion"
+    },
+    {
+      "a": [
+        "rune",
+        "embercore"
+      ],
+      "out": "crown"
+    }
+  ],
+  "abilities": {
+    "guardian": {
+      "n": "Eiserner Stand",
+      "cd": 9,
+      "armor": 12
+    },
+    "hunter": {
+      "n": "Jagdfieber",
+      "cd": 10,
+      "poison": 3
+    },
+    "mage": {
+      "n": "Flammenstoß",
+      "cd": 9,
+      "burn": 4
+    },
+    "warrior": {
+      "n": "Kampfrausch",
+      "cd": 10,
+      "power": 4
+    },
+    "alchemist": {
+      "n": "Lebensessenz",
+      "cd": 8,
+      "heal": 12
+    },
+    "duelist": {
+      "n": "Nebeltritt",
+      "cd": 9,
+      "blind": 2
+    },
+    "frostmage": {
+      "n": "Frostnova",
+      "cd": 8,
+      "frost": 4
+    },
+    "thornknight": {
+      "n": "Dornenwall",
+      "cd": 9,
+      "armor": 8,
+      "thorns": 2
+    }
+  },
+  "pockets": {
+    "weapon": {
+      "n": "Waffentasche",
+      "desc": "Waffen in den neuen Feldern erhalten +2 Schaden."
+    },
+    "heal": {
+      "n": "Kräutertasche",
+      "desc": "Heilitems in den neuen Feldern heilen +2."
+    },
+    "speed": {
+      "n": "Runentasche",
+      "desc": "Aktive Items in den neuen Feldern laden 10 % schneller."
+    }
+  },
+  "modes": {
+    "classic": [
+      "Klassisch",
+      "10 Siege vor 5 Niederlagen"
+    ],
+    "endless": [
+      "Endlos",
+      "Spiele bis zur fünften Niederlage"
+    ],
+    "boss": [
+      "Bossjagd",
+      "Alle drei Runden wartet ein verstärkter Boss"
+    ],
+    "challenge": [
+      "Enge Kammer",
+      "Kleiner Rucksack, begrenzte Erweiterungen"
+    ],
+    "tournament": [
+      "Turnier",
+      "Zwei K.-o.-Kämpfe gegen verschiedene Builds"
+    ]
+  }
+}

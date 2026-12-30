@@ -1,0 +1,76 @@
+CREATE TABLE __P__users (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(32) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('admin','player') NOT NULL DEFAULT 'player',
+ enabled TINYINT NOT NULL DEFAULT 1,
+ auth_version INT UNSIGNED NOT NULL DEFAULT 1,
+ xp BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ rating INT NOT NULL DEFAULT 1000,
+ ranked_games INT UNSIGNED NOT NULL DEFAULT 0,
+ campaign_marks BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ arena_tokens BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ cosmetics TEXT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE __P__runs (
+ user_id BIGINT UNSIGNED PRIMARY KEY,
+ state LONGTEXT NOT NULL,
+ revision BIGINT UNSIGNED NOT NULL DEFAULT 1,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES __P__users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE __P__snapshots (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id BIGINT UNSIGNED NOT NULL,
+ fingerprint CHAR(64) CHARACTER SET ascii NOT NULL,
+ rules_version VARCHAR(20) NOT NULL,
+ round_no INT UNSIGNED NOT NULL,
+ wins INT UNSIGNED NOT NULL,
+ losses INT UNSIGNED NOT NULL,
+ rating INT NOT NULL,
+ payload LONGTEXT NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY user_fingerprint(user_id,fingerprint),
+ KEY match_index(rules_version,round_no,wins,rating),
+ FOREIGN KEY(user_id) REFERENCES __P__users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE __P__battles (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_a BIGINT UNSIGNED NULL,
+ user_b BIGINT UNSIGNED NULL,
+ kind ENUM('ai','ranked','arena','live','challenge') NOT NULL,
+ result_a LONGTEXT NOT NULL,
+ result_b LONGTEXT NULL,
+ outcome_a TINYINT NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ KEY a_history(user_a,id), KEY b_history(user_b,id),
+ FOREIGN KEY(user_a) REFERENCES __P__users(id) ON DELETE SET NULL,
+ FOREIGN KEY(user_b) REFERENCES __P__users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE __P__requests (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ owner_id BIGINT UNSIGNED NOT NULL,
+ target_id BIGINT UNSIGNED NULL,
+ kind ENUM('random','challenge') NOT NULL,
+ status ENUM('waiting','matched','cancelled','expired','declined') NOT NULL DEFAULT 'waiting',
+ expires_at BIGINT UNSIGNED NOT NULL,
+ last_seen BIGINT UNSIGNED NOT NULL,
+ battle_id BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ KEY queue_lookup(kind,status,expires_at,id),
+ KEY owner_lookup(owner_id,status), KEY target_lookup(target_id,status),
+ FOREIGN KEY(owner_id) REFERENCES __P__users(id) ON DELETE CASCADE,
+ FOREIGN KEY(target_id) REFERENCES __P__users(id) ON DELETE CASCADE,
+ FOREIGN KEY(battle_id) REFERENCES __P__battles(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE __P__mutex (
+ id TINYINT UNSIGNED PRIMARY KEY
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+INSERT INTO __P__mutex (id) VALUES (1);
+CREATE TABLE __P__throttle (
+ bucket CHAR(64) CHARACTER SET ascii PRIMARY KEY,
+ attempts INT UNSIGNED NOT NULL,
+ until_time BIGINT UNSIGNED NOT NULL,
+ KEY expiry(until_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
