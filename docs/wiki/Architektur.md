@@ -13,3 +13,7 @@
 Online-Spielstände werden mit Revisionen gespeichert. Kämpfe und Belohnungen werden innerhalb einer Datenbanktransaktion verarbeitet. Offline-Spielstände verbleiben im Browser und können nicht in Online-Wertungen importiert werden.
 
 [Zur Übersicht](Home)
+
+## Statusvorschau
+
+`assets/status.js` verwendet dieselbe `modifiers`-Funktion wie die lokale Kampfsimulation. `assets/ui.js` rendert die Vorschau bei Änderungen am Rucksack. `tools/build_offline.py` bündelt die Browserdateien für die Offline-Kampagne. Die serverseitige Kampfsimulation bleibt maßgeblich für Online-Kämpfe.
