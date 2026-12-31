@@ -1,9 +1,11 @@
-# Packbound v0.4
+# Packbound v0.5
 
 Ein Browser-Autobattler mit Rucksack-Inventar, Crafting und einer eigenständig spielbaren Offline-Kampagne. Das Online-Spiel verwendet PHP und MySQL/MariaDB und ist für kleine Gruppen auf Webhosting wie STRATO ausgelegt.
 
 ## Funktionen
 
+- 52 heruntergeladene Game-icons-SVG-Motive, farbige Item-Varianten und Klassenporträts
+- Credits im Spiel mit Urhebern, Quellen und Lizenz
 - Klassen, Items mit Qualität, platzierbare Formen, Taschen und Synergien
 - Live-Charakterstatus mit effektiven Item-Werten und Aufschlüsselung aktiver Boni
 - Shop, Crafting, automatische Kämpfe und Kampfprotokolle
@@ -42,7 +44,7 @@ Der Installer legt Tabellen in der bestehenden Datenbank an und deaktiviert sich
 
 ## Tests
 
-`php tests/rules.php` und `php tests/loot.php` führen Datenbank-unabhängige PHP-Tests aus. Für einen vollständigen Online-Test wird eine separate Testdatenbank benötigt. `node tests/status.cjs` prüft die Statusberechnung. Nach Änderungen an Browserdateien erzeugt `python3 tools/build_offline.py` die eigenständige Offline-Datei neu.
+`php tests/rules.php` und `php tests/loot.php` führen Datenbank-unabhängige PHP-Tests aus. Für einen vollständigen Online-Test wird eine separate Testdatenbank benötigt. `node tests/status.cjs` und `node tests/art.cjs` prüft die Statusberechnung. Nach Änderungen an Browserdateien erzeugt `python3 tools/build_offline.py` die eigenständige Offline-Datei neu.
 
 ## Sicherheit und Betrieb
 
@@ -53,3 +55,7 @@ Datenbank und `web/private/config.php` regelmäßig außerhalb des Webroots sich
 ## Lizenz
 
 Für dieses Projekt wurde bisher keine Lizenz festgelegt. Eine Veröffentlichung des Codes allein erteilt keine allgemeine Nutzungslizenz.
+
+## Grafiknachweise
+
+Icons made by Lorc and Delapouite, [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Die SVG-Hintergründe wurden entfernt und die Vordergründe eingefärbt. Einzelne Motive und Quellen stehen im Credits-Dialog und in `web/assets/ART-LICENSES.txt`.

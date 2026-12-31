@@ -1,5 +1,12 @@
 # Änderungen
 
+## v0.5
+
+- 52 Game-icons-SVG-Motive von Lorc und Delapouite, für Items und Klassen eingebunden.
+- Elementfarben, drehende Item-Symbole und Klassenporträts in der Arena.
+- Credits mit Quellen und CC-BY-Lizenzhinweisen im Spiel.
+- Offline-Datei und Service Worker aktualisiert, Tests für Grafikzuordnungen ergänzt.
+
 ## v0.4
 
 - Live-Charakterstatus vor dem Kampf mit Leben, Ausdauer und Klassenfähigkeit.
