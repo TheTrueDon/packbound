@@ -1,14 +1,13 @@
-Packbound v0.5 – Grafiknachweise
+Packbound v0.5.1 – Grafiknachweise
 
-Icons made by Lorc and Delapouite
+Icons made by Lorc, Delapouite, DarkZaitzev and Cathelineau
 Source: https://game-icons.net/
 Source repository: https://github.com/game-icons/icons
 License: Creative Commons Attribution 3.0 Unported
 https://creativecommons.org/licenses/by/3.0/
 License notice: https://github.com/game-icons/icons/blob/master/license.txt
 
-The original SVG background was removed and the foreground is recolored
-for item elements and class portraits. Individual icon names, authors and
-source links are listed in the in-game Credits dialog and in art.js.
-Lorc: http://lorcblog.blogspot.com
-Delapouite: https://delapouite.com
+Die SVG-Hintergründe wurden entfernt und die Vordergründe für
+Elementfarben eingefärbt. Einzelne Motive und ihre Urheber sind im
+Credits-Dialog im Spiel verlinkt. Das Wetzstein-Motiv wurde eigens
+für Packbound gezeichnet.
