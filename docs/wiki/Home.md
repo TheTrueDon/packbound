@@ -1,6 +1,6 @@
 # Packbound Wiki
 
-Willkommen bei Packbound v0.4. Das Spiel verbindet Rucksack-Planung mit automatischen Kämpfen.
+Willkommen bei Packbound v0.5. Das Spiel verbindet Rucksack-Planung mit automatischen Kämpfen.
 
 ## Seiten
 
