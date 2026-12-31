@@ -39,3 +39,20 @@ body[data-theme="violet"]{--gold:#c8a9ff;--mint:#c6a9ff;background:radial-gradie
 .status-item .tag{margin-left:5px}
 .status-sources{padding-left:20px;font-size:12px;color:var(--muted)}
 .character-status>p:last-child{margin-top:12px}
+
+/* Recolored Game-icons silhouettes */
+.pack-art{display:block;flex:none}
+.item-art{display:inline-flex;align-items:center;justify-content:center;color:var(--art-color);width:34px;height:34px;filter:drop-shadow(0 2px 2px #101722)}
+.item-art .pack-art{width:100%;height:100%}
+.item .item-art{width:min(65%,38px);height:auto;aspect-ratio:1;transform:rotate(var(--turn))}
+.icon .item-art,.stash .item-art{width:28px;height:28px}
+.class-art{width:42px;height:42px;color:var(--gold);filter:drop-shadow(0 2px 3px #101722)}
+.fighter-portrait{display:grid;place-items:center;width:108px;height:108px;margin:6px auto;border:2px solid currentColor;border-radius:50%;background:radial-gradient(circle,#45536a,#192230 75%);color:#83a4bf}
+.fighter-portrait .class-art{width:70%;height:70%;color:inherit}
+.portrait-hunter,.portrait-thornknight{color:#8ed8ac}
+.portrait-mage{color:#ff9461}
+.portrait-warrior{color:#e4ae83}
+.portrait-alchemist{color:#c3a0ff}
+.portrait-duelist{color:#f6ce78}
+.portrait-frostmage{color:#87d7ff}
+.modal a{color:var(--gold)}
