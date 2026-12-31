@@ -1,10 +1,10 @@
-# Packbound v0.5
+# Packbound v0.5.1
 
 Ein Browser-Autobattler mit Rucksack-Inventar, Crafting und einer eigenständig spielbaren Offline-Kampagne. Das Online-Spiel verwendet PHP und MySQL/MariaDB und ist für kleine Gruppen auf Webhosting wie STRATO ausgelegt.
 
 ## Funktionen
 
-- 52 heruntergeladene Game-icons-SVG-Motive, farbige Item-Varianten und Klassenporträts
+- Passend zugeordnete SVG-Motive, farbige Item-Varianten und Klassenporträts
 - Credits im Spiel mit Urhebern, Quellen und Lizenz
 - Klassen, Items mit Qualität, platzierbare Formen, Taschen und Synergien
 - Live-Charakterstatus mit effektiven Item-Werten und Aufschlüsselung aktiver Boni
@@ -58,4 +58,4 @@ Für dieses Projekt wurde bisher keine Lizenz festgelegt. Eine Veröffentlichung
 
 ## Grafiknachweise
 
-Icons made by Lorc and Delapouite, [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Die SVG-Hintergründe wurden entfernt und die Vordergründe eingefärbt. Einzelne Motive und Quellen stehen im Credits-Dialog und in `web/assets/ART-LICENSES.txt`.
+Icons made by Lorc, Delapouite, DarkZaitzev and Cathelineau, [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Die SVG-Hintergründe wurden entfernt und die Vordergründe eingefärbt. Einzelne Motive und Quellen stehen im Credits-Dialog und in `web/assets/ART-LICENSES.txt`.

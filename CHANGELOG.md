@@ -1,5 +1,11 @@
 # Änderungen
 
+## v0.5.1
+
+- Item-Motive anhand ihrer Namen und Funktionen überarbeitet, darunter Apfel und Wetzstein.
+- Klassen zeigen jetzt Personen und Gesichter.
+- Credits, Offline-Version und Grafiktests aktualisiert.
+
 ## v0.5
 
 - 52 Game-icons-SVG-Motive von Lorc und Delapouite, für Items und Klassen eingebunden.
